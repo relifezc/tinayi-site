@@ -43,3 +43,6 @@ node_modules/
 # 截图缓存、应用包
 .shots/
 *.genie
+
+# 本地发信凭据，绝不进版本库
+/tools/.mail-secret.json
