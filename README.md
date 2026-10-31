@@ -48,7 +48,14 @@ python tools/deploy.py --dry       :: 只看清单
 node tools/supabase-run.js <令牌> rslmvoocyvaufddstijy sql/新文件.sql
 ```
 
-**备份**：`python tools/backup-all.py`，会产出 `backups/<日期>/db.json`、代码包、服务器整站快照，以及可直接当邮件附件的 `site-backup-<日期>.zip`。
+**备份**：`python tools/backup-all.py`，四步——数据库导出、代码打包、服务器整站快照、异地副本。产出在 `backups/<日期>/`，外加一个 `site-backup-<日期>.zip`（可直接当邮件附件）。
+
+异地副本推到本仓库的 **`backup` 分支**（每周一份 `latest/db.json`，旧版本在分支历史里）。这个分支由脚本用 Git 底层命令写入，不碰工作区，所以在 `main` 上开发不会被它干扰：
+
+```bash
+git log origin/backup -- latest/db.json          # 看有哪些周的快照
+git show <提交>:latest/db.json > 上周.json        # 取出某一周
+```
 
 ## 三条必须守的规矩
 
