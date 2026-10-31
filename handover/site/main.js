@@ -764,6 +764,7 @@ function groupHTML(y, i) {
         ${hasTitle && !y.isStatic && !y.noYear ? `<span class="album-year">${escapeHTML(y.year)} 年</span>` : ''}
         <span class="album-count">${keys.length} 张</span>
         <button class="album-edit" type="button" data-album-edit="${i}" data-album-cur="${escapeHTML(label)}" title="申请修改这一组的标题（需站长审核）">✎ 改标题</button>
+        <button class="album-edit" type="button" data-album-add="${i}" title="给这一届补照片（需站长审核）">＋ 加图</button>
       </div>
       ${y.tags ? `<p class="album-tag">${escapeHTML(y.tags)}</p>` : ''}
       <div class="photo-grid" data-grid="eg-${i}"></div>
@@ -807,6 +808,15 @@ function renderEraPage() {
 
   host.querySelectorAll('[data-album-edit]').forEach((btn) => {
     btn.onclick = () => submitAlbumTitle(btn.dataset.albumEdit, btn.dataset.albumCur);
+  });
+  host.querySelectorAll('[data-album-add]').forEach((btn) => {
+    btn.onclick = () => {
+      if (typeof state === 'undefined' || !state.user) {
+        alert('请先登录，登录后才能补照片（提交后由站长审核）。');
+        return;
+      }
+      Entries.open({ kind: 'era', era: CURRENT_ERA });
+    };
   });
 
   loadAlbumTitles(era);
