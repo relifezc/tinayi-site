@@ -42,6 +42,8 @@ python tools/deploy.py --all       :: 全部 420MB，慢
 python tools/deploy.py --dry       :: 只看清单
 ```
 
+**体检**：`python tools/health.py` —— 13 个页面 + 反代 + 上传接口 + 磁盘内存 + 快照新鲜度。有异常退出码为 1，可以挂进定时任务报警。
+
 **改数据库结构**：在 `sql/` 里新开一个编号更大的文件，先在本机跑通再提交。
 
 ```bash
