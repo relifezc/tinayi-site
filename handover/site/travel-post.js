@@ -108,7 +108,7 @@
       if (!local.bodyFile) { render(local); return; }
       /* 长文正文放在单独文件里，点进来才加载，列表页不用背几百 KB */
       const s = document.createElement('script');
-      s.src = local.bodyFile;
+      s.src = local.bodyFile + (local.bodyFile.indexOf('?') > -1 ? '&' : '?') + 'v=' + (window.TRAVEL_BODY_V || 1);
       s.onload = function () {
         const bodies = window.TRAVEL_BODY || {};
         render(Object.assign({}, local, { body: bodies[local.id] || '<p>正文加载失败，刷新试试。</p>' }));
