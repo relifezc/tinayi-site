@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>更新日志 · 部活の記憶</title>
+<meta name="description" content="天翼动漫社「部活の記憶」网站的更新日志：计划、域名与注册开放进度。" />
+<link rel="stylesheet" href="styles.css?v=13" />
+<style>
+  .cl-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px clamp(20px, 5vw, 64px);
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .cl-nav a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .cl-nav a:hover { color: var(--ink); }
+  .cl-nav .cl-brand { font-size: 13px; letter-spacing: 0.04em; color: var(--ink); }
+
+  .cl-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 40px) 96px;
+  }
+
+  .cl-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .cl-title {
+    margin: 10px 0 6px;
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .cl-sub {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .cl-timeline {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .cl-entry {
+    position: relative;
+    padding: 0 0 40px 28px;
+  }
+  .cl-entry:last-child { padding-bottom: 0; }
+
+  .cl-dot {
+    position: absolute;
+    left: -6px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--paper);
+  }
+
+  .cl-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .cl-head {
+    margin: 6px 0 10px;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .cl-body {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--ink-2);
+    max-width: 40em;
+  }
+
+  .cl-body ul { margin: 10px 0 0; padding: 0 0 0 1.2em; }
+  .cl-body li { margin: 6px 0; }
+  .cl-body .cl-lead {
+    margin: 0 0 2px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .cl-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    vertical-align: 2px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="cl-nav">
+  <a href="index.html">← 返回主页</a>
+  <span class="cl-brand">部活の記憶 · 更新日志</span>
+</nav>
+
+<main class="cl-wrap">
+  <p class="cl-kicker">Changelog</p>
+  <h1 class="cl-title">更新日志</h1>
+  <p class="cl-sub">这里记录网站的计划、域名和注册开放进度，会持续更新。</p>
+
+  <ol class="cl-timeline">
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 17:40</div>
+      <h2 class="cl-head">投稿可以继续加图 · 上传统一压缩 · 黄赌毒自动拦截<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>每条投稿卡片的图片末尾多了一个虚线的「＋ 继续加图」格子：作者点它就能给这条投稿补图，站长在所有板块都能用（别人投的也可以）。一次最多 20 张，单条封顶 40 张。</li>
+          <li>作者补图后这条会重新进审核队列，站长补的图直接生效、不用再审。</li>
+          <li>所有用户上传的图片改成统一压缩：长边 1600px、质量 0.75 起步，压完超过 800KB 自动再降一档。实测一张 720KB 的图压到 121KB，肉眼几乎看不出差别。</li>
+          <li>加了违规词拦截：投稿和讨论板里出现黄赌毒相关的词，直接发不出去，会提示「这条内容里有违规词「XX」」。图片靠人工审核，漏点的一律不通过。</li>
+          <li>投稿弹窗顶部加了站规提示条，讨论板置顶规则也补了一条。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 17:20</div>
+      <h2 class="cl-head">站长能在「申请进度」直接处理 · 注册上限调到 500 · 备份与保活上线<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>站长打开「申请进度」时，现在看到的是<b>全站所有</b>删除 / 侵权申请，每条下面直接有「通过并下线」「驳回」，不用再绕去后台。处理完会立刻生效，申请人的「申请进度」里也会看到结果。</li>
+          <li>注册上限从 200 调到 <b>500 人</b>，满了会在注册页提示。</li>
+          <li>加了两个自动任务：每周日凌晨 4 点整站备份（数据库导出 + 站点代码 + 服务器整站快照），每天早上 8 点半给数据库发一次保活请求，避免免费项目因为长期没人访问被暂停。</li>
+          <li>小修：申请列表里的按钮之前上下不齐，现在统一 32px 高、同一行对齐。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 16:45</div>
+      <h2 class="cl-head">游记可自己编辑 · 三篇长文上线 · 462 张社团照 · 背景看得清了<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>自己投的游记，在文章页脚多了「✎ 编辑这篇」。点进去能改标题、改正文、加图删图、调整图片顺序，改完保存会重新回到待审核，站长过一遍才对外显示。编辑页顶部有六条规则先写明白：只能改自己的、字数与图片上限、顺序就是显示顺序、想整篇删掉走申请删除。</li>
+          <li>09 游记补了三篇长篇：<b>《我与陪酒女的——横滨之约》上、下</b>和<b>《关西饯别之旅》</b>，一共 247 张配图，全部从图床爬回来压进站内，不挂梯子也能看。</li>
+          <li>02 的 18 届个人照补到 147 张；01 的 19 届新增三组合照——2019 漫展同行、部门授课、动漫之夜，合计 316 张。全部按 md5 去过重、长边压到 1600，本轮共 462 张。</li>
+          <li>背景遮罩整体调淡了：首页插画、页头照片和 09 的整页背景都透出来了。首屏和页头左侧加了一条渐变白纱，保证标题那几行字仍然读得清。</li>
+          <li>游记正文加了半透明白卡，长文压在整页照片上也读得动了。</li>
+          <li>注册加了软上限，目前设 200 人，满了会在注册页直接提示，需要临时放人我可以单独开一次名额。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 21:30</div>
+      <h2 class="cl-head">讨论板社交化 · 收藏与删除申请 · 09 登录门<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>讨论板点头像能看到对方的资料卡（昵称、届别、自我介绍），卡片里可以直接加好友；长按某人的头像或昵称，会把「@昵称」插进那一帖的回复框。</li>
+          <li>左侧导航多了三项「消息 / 收藏 / 申请进度」，有未读时消息后面会挂红点数字。别人发帖提到你、加你好友、审核有了结果，都会进消息页。</li>
+          <li>讨论板顶部新加了六条置顶规则，写清楚发帖即显示、怎么加好友、怎么 @、图片菜单怎么用。</li>
+          <li>所有图片左上角多了一个小菜单：收藏，或者提交侵权 / 删除申请。收藏单独成页，申请进度也单独成页，处理到哪一步都能自己查。</li>
+          <li>删除一律走站长审核——通过后帖子、回复、投稿是真的删掉，图片则从站内下线，网格和「N 张」计数会一起变。其他管理员只有审核通过 / 驳回的权限，看不到也处理不了删除申请。</li>
+          <li>普通用户投稿只能新增，改不了自己的投稿，也删不掉；要撤掉就点「申请删除」，等站长处理。</li>
+          <li>09 旅行游记加了登录门，没登录只看到一句提示。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 19:10</div>
+      <h2 class="cl-head">09 旅行游记改版 · 第一篇「东京梦落幕」<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>09 那屏的三张年份卡去掉了，进去直接就是游记列表。</li>
+          <li>游记列表改成卡片式：封面 + 标题 + 作者和时间，点封面才进详情页看全文，长文不再一次性铺在列表里。</li>
+          <li>第一篇是 19-云玩家 写的《东京梦落幕》，2026 年 4 月东京七天半的流水账，从东京塔写到秋叶原。</li>
+          <li>文末那张晴空塔的照片原来挂在图床上、要代理才打得开，现在收进站内了，不挂梯子也能看。</li>
+          <li>你自己投的游记也会按同样的卡片排进这个列表。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 17:40</div>
+      <h2 class="cl-head">20 届个人照片补 71 张<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>把聚餐与 Cosplay 活动合集里挑出来的照片整理进 02 个人照片 · 20 届，20 届从 18 张变成 89 张。</li>
+          <li>两批素材合并时按内容做了去重，重复的 54 张只留一张；长边统一压到 1920，缩略图 620 宽，加载速度不受影响。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 16:20</div>
+      <h2 class="cl-head">合集条目不再抖 · 鸣谢名单<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>修：从某一届点「返回合集」回来后，18—23 届那几条会反复闪一下——页面启动时会重渲染几次列表，每次都把已经出现的条目重新播一遍淡入动画。现在内容没变就不动 DOM，看过的条目直接定住。</li>
+          <li>最后一屏（09 旅行游记）底部加了鸣谢名单：素材支持 18-秦明、18-银、20-一方、19-冷曦；技术支持 19-云玩家、19-鲁迅。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 15:10</div>
+      <h2 class="cl-head">后台账号页上线 · 主号最高权限<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>左侧导航「审核」下面新增「后台」，只有主号（1365047758@qq.com）看得到，其他管理员没有这个入口。</li>
+          <li>后台能看到每个注册账号：昵称、邮箱 / 手机号、注册时间、最近登录、是否在线、发过多少帖子 / 回复 / 投稿，还能按昵称邮箱搜。</li>
+          <li>权限分成两层：主号是站长（后台 + 审核都给了）；其他管理员目前只有审核权限，看不到账号信息。</li>
+          <li>这一页是只读的，不会改动任何账号数据。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 14:20</div>
+      <h2 class="cl-head">返回首页不再跳 · 09 背景左右对称<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>从 01 / 02 子页面退回首页，会回到刚才看的那一屏，不再闪回顶部再滑下来（原来那段「滑」其实是一次平滑滚动动画，看着像跳几下）。</li>
+          <li>09 旅行页的全景照片改成摆在「导航右侧的正文列」里，左右留白一样宽；之前窄一点的窗口右边会多出一块白边。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 13:10</div>
+      <h2 class="cl-head">讨论版免审核 · 海报滑条回归<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>讨论版发帖、回复不用等审核了，发出去立刻显示；回复数也会自动跟着涨。</li>
+          <li>04 海报加了常驻的左右滑条和左右按钮——之前那条系统滚动条在不少浏览器里是隐形的，等于没有。</li>
+          <li>09 旅行背景照片改成居中显示。</li>
+          <li>02 每届照片的张数修好了（18 届 1 张、19 届 147 张、20 届 18 张），之前是脚本被缓存，外面一直显示「待补充」。</li>
+          <li>06 · 19 届 48 份文档能正常打开了，同样是缓存的锅；那个 1.8G 的 pptx 不再摆下载按钮，只留文字摘录。</li>
+          <li>新增一位管理员账号。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 12:30</div>
+      <h2 class="cl-head">手机适配 + 背景音乐大改<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>整站做了手机适配：一屏一页改成连续滚动，内容不会再被裁掉；导航、留言、文档、照片都按窄屏重排。</li>
+          <li>背景音乐：08 讨论版换成「星の鼓動」，02 个人照片换成「セレナーデ」。</li>
+          <li>背景音乐会记住听到哪儿了，下次进同一个页面接着放；放完自动重播。</li>
+          <li>开场说明关掉后会问一句「要不要放背景音乐」，选安静就一直静音；左侧导航新增「背景音乐」开关。</li>
+          <li>登录状态保留 30 天，期间不用再输密码；超过 30 天会请你重新登录一次。</li>
+          <li>修：第一次注册的用户保存昵称会报 RLS 错误、存不进去——现在能正常保存，个人资料页也能随时改。</li>
+          <li>01 / 02 版块上的「＋ 投稿」改成「点我」，点了会提示要进到对应版块里投稿。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 11:45</div>
+      <h2 class="cl-head">18 / 19 届老素材上线<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>01 · 18 届：2018 社团招新 24 张 + 2018 天翼动漫之夜 163 张（从 976 张 RAW 里抽的，已去重压缩）。</li>
+          <li>02 · 18 届 1 张、19 届 147 张漫展现场、20 届补 10 张「迫害素材」。</li>
+          <li>06 · 19 届 48 份文档（迎新晚会 + 其他企划），能读摘录，也能下原件。</li>
+          <li>04 补 11 张海报 / 幕布，05 补 3 张官图（天翼娘、白社旗、社标横幅）。</li>
+          <li>09 背景改成完整显示，不再裁切放大。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31 · 10:51</div>
+      <h2 class="cl-head">网站正式上线<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <p class="cl-lead">首先，祝贺网站正式上线。</p>
+        <ul>
+          <li>页面大整改：左侧导航 + 01—09 一屏一页，每页配一张背景；01 / 02 / 06 先选届再进单独页面。</li>
+          <li>流程优化：投稿、发帖、回复统一走「站长审核通过才公开」，自己的帖子可申请置顶 / 精华。</li>
+          <li>新增 09 旅行游记，整页全景背景 + 樱花飘落。</li>
+          <li>后续待测试：投稿审核、置顶 / 精华申请、账号注销这几条线上还要多跑几轮。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.31</div>
+      <h2 class="cl-head">改版：整页翻页 + 全站审核<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>左侧常驻导航，01—09 一屏一页，下拉翻页；每页配了自己的背景图。</li>
+          <li>01 / 02 / 06 都改成「先选届，再进单独页面」。</li>
+          <li>01、02、06 和 04、05、09 的新增统一成「标题 + 文字解说 + 图片上传」。</li>
+          <li>讨论版独立成一页，自己的帖子可以申请置顶 / 精华。</li>
+          <li>所有新增内容（投稿、发帖、回复）都要站长审核通过才公开。</li>
+          <li>个人中心写出绑定的邮箱、注册时间与权限，并加了「注销账号」（两次确认，24 小时后清除）。</li>
+          <li>新增 09「旅行游记」，页面上有樱花飘落。</li>
+          <li>子页面也重新接上了背景音乐。</li>
+          <li>修：网速慢的时候，04 / 05 / 09 的投稿区会一直空着——现在先画出来，再慢慢补数据。</li>
+          <li>修：子页面底部重复出现第二个「返回」按钮，已去掉。</li>
+          <li>调：背景图按 01—08、09 重新对位；05 的形象图压成一条横排，保证一屏能看完。</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
+      <div class="cl-date">2026.10.30</div>
+      <h2 class="cl-head">初步计划<span class="cl-tag">计划中</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>域名：后续先打算上一年域名（自购域名）。</li>
+          <li>注册：目前计划开放 1000 名注册名额。</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+</main>
+
+</body>
+</html>

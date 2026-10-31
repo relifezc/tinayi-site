@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>历史文档 · 部活の記憶</title>
+<meta name="description" content="天翼动漫社的历史文档：策划书、总结、名单与材料，按届归档。" />
+<link rel="stylesheet" href="styles.css?v=13" />
+<link rel="stylesheet" href="member.css?v=12" />
+<link rel="stylesheet" href="shell.css?v=21" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-active="06">
+
+<header class="page-hero">
+  <div class="panel-bg" style="background-image:url('assets/bg/bg06.jpg')"></div>
+  <div class="panel-veil"></div>
+  <div class="page-hero-inner">
+    <p class="page-kicker">06 — 历史文档</p>
+    <h1 class="page-title" id="docPageTitle">当年写过的文件</h1>
+    <p class="page-desc" id="docPageMeta">策划书、总结和材料，按届归档。点开能读摘录，也能下载原件。</p>
+
+    <div class="page-bar">
+      <a class="btn-back" href="index.html#docs"><i>←</i> 返回合集</a>
+      <button class="btn-edit-strong" type="button" id="docEditBtn"><i>✎</i> 上传这一届的文档</button>
+    </div>
+  </div>
+</header>
+
+<main class="page-body">
+  <div id="docsPage">
+    <div class="era-index era-index--two" id="docEraIndex"></div>
+
+    <div id="docEraBody" class="is-hidden">
+      <p class="head-note">共 <b id="docCount">0</b> 份。<span id="docEraHint"></span></p>
+      <div class="doc-list" id="docList"></div>
+      <div class="block-notes" data-entries="docs"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- 文档阅读器 -->
+<div class="modal modal--wide" id="docReader" aria-hidden="true">
+  <div class="modal-backdrop" data-close-reader></div>
+  <div class="reader-card" role="dialog" aria-modal="true" aria-labelledby="docReaderTitle">
+    <header class="reader-head">
+      <div>
+        <p class="reader-meta" id="docReaderMeta"></p>
+        <h2 class="modal-title" id="docReaderTitle"></h2>
+      </div>
+      <button class="modal-close" type="button" data-close-reader aria-label="关闭">✕</button>
+    </header>
+    <div class="reader-body" id="docReaderBody"></div>
+    <footer class="reader-foot">
+      <span class="reader-hint">正文为归档摘录，完整内容以下载的原件为准。</span>
+      <a class="doc-dl" id="docReaderDownload" href="#" download>下载原件</a>
+    </footer>
+  </div>
+</div>
+
+<script src="docs.js?v=12"></script>
+<script src="photos.js?v=14"></script>
+<script src="era21.js?v=12"></script>
+<script src="era1819.js?v=3"></script>
+<script src="assets/supabase.js"></script>
+<script src="supabase-shim.js?v=14"></script>
+<script src="shell.js?v=17"></script>
+<script src="main.js?v=22"></script>
+<script src="social.js?v=2"></script>
+<script src="member.js?v=13"></script>
+<script src="bgm.js?v=12"></script>
+</body>
+</html>

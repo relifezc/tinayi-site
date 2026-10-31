@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>旅行游记 · 部活の記憶</title>
+<meta name="description" content="天翼动漫社的旅行游记：圣地巡礼、漫展远征、临时的夜行。" />
+<link rel="stylesheet" href="styles.css?v=13" />
+<link rel="stylesheet" href="member.css?v=12" />
+<link rel="stylesheet" href="shell.css?v=21" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-active="09" data-sakura="1" data-bgm="assets/media/travel.mp3">
+
+<header class="page-hero page-hero--cover">
+  <div class="page-hero-inner">
+    <p class="page-kicker">09 — 旅行游记</p>
+    <h1 class="page-title">把走过的路，<br />重新走一遍。</h1>
+    <p class="page-desc">
+      圣地巡礼、漫展远征、临时起意的夜行电车——<br />
+      照片和流水账都收在这里。谁都可以补一段，写完等我审核。
+    </p>
+
+    <div class="page-bar">
+      <a class="btn-back" href="index.html#travel"><i>←</i> 返回首页</a>
+      <button class="btn-edit-strong" type="button" data-contrib="travel"><i>✎</i> 写一篇游记</button>
+    </div>
+  </div>
+</header>
+
+<main class="page-body">
+  <div class="tpost-bar">
+    <span class="tpost-count" id="tpostCount"></span>
+    <span class="tpost-hint">点开封面看全文</span>
+  </div>
+
+  <div class="tpost-grid" id="tpostGrid"></div>
+</main>
+
+<script src="photos.js?v=14"></script>
+<script src="era21.js?v=12"></script>
+<script src="assets/supabase.js"></script>
+<script src="supabase-shim.js?v=14"></script>
+<script src="shell.js?v=17"></script>
+<script src="main.js?v=22"></script>
+<script src="social.js?v=2"></script>
+<script src="member.js?v=13"></script>
+<script src="bgm.js?v=12"></script>
+<script src="travel-posts.js?v=2"></script>
+<script src="travel.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+name: 部署到线上
+
+# 推送到 main 分支就自动上线。
+# 仓库 → Settings → Secrets and variables → Actions 里加三个密钥：
+#   SERVER_HOST     43.103.55.5
+#   SERVER_USER     root
+#   SERVER_SSH_KEY  服务器私钥（整段，含 BEGIN/END 行）
+#
+# 注意：这里刻意**不加** --delete。
+# 站点根目录下还有 assets/ 和 uploads/（420MB 图片 + 用户上传），
+# 它们不在仓库里，一旦让 rsync 删除多余文件就会把它们清空。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'handover/site/**'
+      - 'tools/deploy.py'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-tinayi
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 上传站点代码
+        uses: burnett01/rsync-deployments@7.0.1
+        with:
+          switches: -rlptvz --chmod=D755,F644
+          path: handover/site/
+          remote_path: /var/www/tinayi/
+          remote_host: ${{ secrets.SERVER_HOST }}
+          remote_user: ${{ secrets.SERVER_USER }}
+          remote_key: ${{ secrets.SERVER_SSH_KEY }}
+
+      - name: 线上自检
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            set -e
+            test -f /var/www/tinayi/index.html || { echo "index.html 不见了"; exit 1; }
+            test -d /var/www/tinayi/assets/photos || { echo "图片目录不见了"; exit 1; }
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://tinayi.com/)
+            echo "首页 HTTP $code"
+            test "$code" = "200"

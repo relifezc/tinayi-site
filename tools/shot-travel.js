@@ -1,0 +1,24 @@
+const { chromium } = require('C:/Users/zhong/.workbuddy/binaries/node/versions/22.22.2-6/node_modules/@playwright/cli/node_modules/playwright-core');
+const fs=require('fs');
+const probe=JSON.parse(fs.readFileSync(process.env.TEMP+'/probe.json','utf8'));
+const BASE='http://127.0.0.1:8099';
+(async()=>{
+  const b=await chromium.launch({channel:'chrome'});
+  const ctx=await b.newContext({viewport:{width:1440,height:1000}});
+  await ctx.addInitScript(()=>{localStorage.setItem('club_intro_seen','1');localStorage.setItem('bgm_asked','1');localStorage.setItem('club_profile_prompted','1');});
+  const p=await ctx.newPage();
+  await p.goto(BASE+'/index.html',{waitUntil:'domcontentloaded'});
+  await p.waitForTimeout(2000);
+  await p.evaluate(async c=>{await cloud.auth.signInWithPassword({email:c.email,password:c.password});},probe);
+  await p.goto(BASE+'/travel-post.html?id=yokohama-1',{waitUntil:'domcontentloaded'});
+  await p.waitForTimeout(4000);
+  await p.evaluate(()=>{document.querySelectorAll('.modal-backdrop').forEach(x=>x.remove());
+    document.querySelectorAll('.modal').forEach(m=>{m.classList.remove('is-open');m.setAttribute('aria-hidden','true');});
+    document.querySelectorAll('.bgm-ask').forEach(x=>x.remove());});
+  await p.waitForTimeout(500);
+  await p.screenshot({path:'tools/tr-top.png'});
+  await p.evaluate(()=>window.scrollTo(0,2600));
+  await p.waitForTimeout(1500);
+  await p.screenshot({path:'tools/tr-mid.png'});
+  await b.close();
+})();

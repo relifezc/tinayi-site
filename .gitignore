@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────
+#  天翼社团站 · 版本库忽略规则
+#  原则：只把「人的劳动」放进 Git，把「机器产出的图片」留在服务器
+# ─────────────────────────────────────────────
+
+# 站点图片：420MB，靠每周备份保障，不进 Git
+handover/site/assets/
+
+# 用户上传：只存在于服务器
+handover/site/uploads/
+
+# 根目录的历史截图 / 打包产物
+/*.png
+/*.jpg
+/*.zip
+/*.tgz
+
+# 备份产物（每周自动生成，含 440MB 快照）
+/backups/
+/deploy/site.tar.gz
+
+# tools 里的调试截图、抓取数据、临时 SQL
+/tools/*.png
+/tools/*.jpg
+/tools/*.json
+/tools/*.tgz
+/tools/*.err
+/tools/*.txt
+/tools/*.sql
+/tools/sb-extract/
+
+# 系统垃圾
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
+
+# 浏览器调试日志、Agent 工作数据
+.playwright-cli/
+.workbuddy/
+
+# 截图缓存、应用包
+.shots/
+*.genie

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>编辑游记 · 部活の記憶</title>
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="styles.css?v=13" />
+<link rel="stylesheet" href="member.css?v=12" />
+<link rel="stylesheet" href="shell.css?v=21" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-active="09">
+
+<header class="page-hero page-hero--cover">
+  <div class="page-hero-inner">
+    <p class="page-kicker">09 — 旅行游记</p>
+    <h1 class="page-title">改到满意为止。</h1>
+    <p class="page-desc">
+      自己的投稿随时能回来改：文字、标题、配图都可以动。<br />
+      改完要重新过一遍审核，通过后才会重新露面。
+    </p>
+    <div class="page-bar">
+      <a class="btn-back" href="travel.html"><i>←</i> 返回游记列表</a>
+    </div>
+  </div>
+</header>
+
+<main class="page-body">
+  <section class="te-rules" id="teRules">
+    <p class="te-rules-head"><span class="label">置顶 · 改之前先看这几条</span></p>
+    <ol>
+      <li>只有自己投的稿子能改，别人的改不了；站长和审核员可以看后台，但也改不了你的文字。</li>
+      <li>保存后状态会回到「待审核」，这段时间文章只有你自己看得见，别人打开是找不到的。</li>
+      <li>正文最多 2 万字，标题 60 字以内。分好段落，别一整坨糊在一起。</li>
+      <li>配图每张会自动压到 1600px 再上传，单张 12MB 以内，最多留 20 张；点图上的 ✕ 就是删掉它。</li>
+      <li>图片顺序＝你在这里看到的顺序，想调顺序就先删再按想要的次序重新加。</li>
+      <li>删掉整篇文章请回文章页点「申请删除」，走站长审核，别在这里清空正文硬删。</li>
+    </ol>
+  </section>
+
+  <section class="te-wrap" id="teWrap">
+    <p class="te-loading" id="teLoading">正在读取这篇稿子…</p>
+
+    <form class="te-form" id="teForm" hidden>
+      <div class="te-field">
+        <label for="teTitle">标题</label>
+        <input id="teTitle" type="text" maxlength="60" required placeholder="例如：19-云玩家-东京梦落幕" />
+        <p class="te-hint"><span id="teTitleCount">0</span> / 60</p>
+      </div>
+
+      <div class="te-field">
+        <label for="teBody">正文</label>
+        <textarea id="teBody" rows="22" maxlength="20000" placeholder="一行一段，空行分段。想分小标题就单独一行写「4 月 13 日」这种。"></textarea>
+        <p class="te-hint"><span id="teBodyCount">0</span> / 20000　·　单独一行的「X 月 X 日」「后记」会自动变成小标题</p>
+      </div>
+
+      <div class="te-field">
+        <label>配图 <span class="te-opt">（点 ✕ 删除，最多 20 张）</span></label>
+        <div class="te-imgs" id="teImgs"></div>
+        <div class="te-up">
+          <button class="link-btn" type="button" id="tePick">＋ 添加图片</button>
+          <input id="teFiles" type="file" accept="image/*" multiple hidden />
+          <span class="te-hint" id="teUpHint">会自动压缩到 1600px（约 300KB 一张）再传</span>
+        </div>
+      </div>
+
+      <p class="te-status" id="teStatus" role="status" aria-live="polite"></p>
+
+      <div class="te-actions">
+        <button class="btn-solid" type="submit" id="teSave">保存并重新提交审核</button>
+        <a class="btn-line" id="teView" href="travel.html">先看看现在的样子</a>
+      </div>
+    </form>
+
+    <div class="te-lock" id="teLock" hidden></div>
+  </section>
+</main>
+
+<script src="photos.js?v=14"></script>
+<script src="era21.js?v=12"></script>
+<script src="assets/supabase.js"></script>
+<script src="supabase-shim.js?v=14"></script>
+<script src="shell.js?v=17"></script>
+<script src="main.js?v=22"></script>
+<script src="social.js?v=2"></script>
+<script src="member.js?v=13"></script>
+<script src="bgm.js?v=12"></script>
+<script src="travel-edit.js?v=5"></script>
+</body>
+</html>

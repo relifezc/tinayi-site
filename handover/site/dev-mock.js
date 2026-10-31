@@ -1,0 +1,200 @@
+/* =========================================================
+   dev-mock.js  —— 本地预览用的假云服务
+   ---------------------------------------------------------
+   只在地址栏带 ?mock=1 时生效，带 ?mock=1&anon=1 时模拟未登录。
+   线上访问不带参数，本文件完全不做事，可以安全留着；
+   确认不再需要本地预览后，把 index.html 里这行删掉即可：
+     <script src="dev-mock.js"></script>
+   ========================================================= */
+
+(function () {
+  'use strict';
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('mock') !== '1') return;
+
+  const anon = params.get('anon') === '1';
+  const now = () => new Date().toISOString();
+
+  const uid = 'mock-user-0001';
+  const user = { id: uid, email: 'demo@club.local', phone: null };
+
+  const db = {
+    club_years: [
+      { id: 1, year: 2019, title: '', story: '', tags: '招新 · 第一次漫展 · 第一次上台', photos: ['p01', 'p03', 'p05', 'p07', 'p08', 'p09', 'p12', 'p13', 'p14'], sort: 1 },
+      { id: 2, year: 2020, title: '', story: '', tags: '线上排练 · 小规模聚会 · 补作业式合宿', photos: ['p18', 'p19', 'p21', 'p22', 'p23', 'p28', 'p29', 'p32', 'p34'], sort: 2 },
+      { id: 3, year: 2021, title: '', story: '', tags: '换届 · 复盘大会 · 把照片翻出来', photos: ['p35', 'p36', 'p37', 'p38', 'p39', 'p40', 'p41', 'p42', 'p43'], sort: 3 }
+    ],
+    club_profiles: [
+      { id: 1, owner_id: uid, nickname: '阿澈', avatar_path: '', bio: '2019 届，画过社旗和两版看板娘。现在在做游戏美术。', role_name: '2019 届 · 宣传部', year_joined: 2019, contact_info: 'wx: achez', updated_at: now() }
+    ],
+    contact_messages: [
+      { id: 1, owner_id: uid, name: '阿澈', contact: null, message: '【建议·设计形象】小天使那版眼睛可以再亮一点。', created_at: '2026-10-29T10:12:00Z' },
+      { id: 2, owner_id: uid, name: '阿澈', contact: null, message: '2021 年夏日季的合影我这儿还有几张，回头补上。', created_at: '2026-10-30T02:40:00Z' }
+    ],
+    club_revisions: [
+      { id: 1, owner_id: uid, kind: 'block', section: '历史文档', status: 'pending', submitted_name: '阿澈', payload: {}, created_at: '2026-10-30T03:05:00Z' }
+    ],
+    club_posts: [
+      { id: 1, owner_id: 'other-1', author_name: '小满', title: '2021 春日季的道具还在谁那儿？', body: '仓库清出来两箱，一个纸牌屋和一个大翅膀，是谁的先认领一下。', reply_count: 2, last_reply_at: '2026-10-30T09:20:00Z', created_at: '2026-10-28T12:00:00Z' },
+      { id: 2, owner_id: uid, author_name: '阿澈', title: '想把 2022 那年的照片也补进来', body: '虽然页面写的是 2019—2021，但 2022 我们也办了一场，要不要单开一年？', reply_count: 0, last_reply_at: '2026-10-30T08:00:00Z', created_at: '2026-10-30T08:00:00Z' }
+    ],
+    club_replies: [
+      { id: 1, post_id: 1, owner_id: 'other-2', author_name: '老K', body: '大翅膀是我的，下周来拿。', created_at: '2026-10-30T09:00:00Z' },
+      { id: 2, post_id: 1, owner_id: 'other-3', author_name: '小满', body: '纸牌屋先放你那儿，别扔。', created_at: '2026-10-30T09:20:00Z' }
+    ],
+    club_presence: []
+  };
+
+  let seq = 1000;
+  const ok = (data) => ({ data: data === undefined ? null : data, error: null });
+  const fail = (message, code) => ({ data: null, error: { message: message, code: code || 'MOCK' } });
+
+  function match(row, filters) {
+    return filters.every((f) => {
+      if (f[0] === '__IN__') return f[2].includes(row[f[1]]);
+      return String(row[f[0]]) === String(f[1]);
+    });
+  }
+
+  function makeQuery(table) {
+    const filters = [];
+    let orderBy = null;
+    let max = null;
+    let mode = 'select';
+    let payload = null;
+    let single = false;
+
+    const query = {
+      select() { return query; },
+      eq(key, value) { filters.push([key, value]); return query; },
+      in(key, values) { filters.push(['__IN__', key, values]); return query; },
+      order(key, opts) { orderBy = { key: key, asc: !opts || opts.ascending !== false }; return query; },
+      limit(n) { max = n; return query; },
+      maybeSingle() { single = true; return query; },
+      insert(obj) { mode = 'insert'; payload = obj; return query; },
+      update(obj) { mode = 'update'; payload = obj; return query; },
+      delete() { mode = 'delete'; return query; },
+      then(resolve) { resolve(run()); return query; },
+      catch() { return query; }
+    };
+
+    function run() {
+      const rows = db[table];
+      if (!rows) return fail(`relation "${table}" does not exist`, '42P01');
+
+      if (mode === 'insert') {
+        const list = Array.isArray(payload) ? payload : [payload];
+        const added = list.map((item) => {
+          const row = Object.assign({ id: ++seq, created_at: now() }, item);
+          if (!row.author_name && row.owner_id === uid) row.author_name = '阿澈';
+          rows.push(row);
+          return row;
+        });
+        return ok(single ? added[0] : added);
+      }
+
+      if (mode === 'update') {
+        const hit = rows.filter((r) => match(r, filters));
+        hit.forEach((r) => Object.assign(r, payload));
+        return ok(hit);
+      }
+
+      let out = rows.filter((r) => match(r, filters));
+      if (orderBy) {
+        out = out.slice().sort((a, b) => {
+          const x = a[orderBy.key] || 0;
+          const y = b[orderBy.key] || 0;
+          return orderBy.asc ? (x > y ? 1 : x < y ? -1 : 0) : (x < y ? 1 : x > y ? -1 : 0);
+        });
+      }
+      if (max) out = out.slice(0, max);
+      return ok(single ? (out[0] || null) : out);
+    }
+
+    return query;
+  }
+
+  const cloud = {
+    database: {
+      from: makeQuery,
+      rpc(name, args) {
+        if (name === 'club_stats') {
+          return Promise.resolve(ok({
+            registered: 14,
+            members: 11,
+            online: 3,
+            posts: db.club_posts.length
+          }));
+        }
+        if (name === 'club_touch_presence') {
+          const key = (args && args.p_visitor) || 'anon';
+          const hit = db.club_presence.find((p) => p.visitor_id === key);
+          if (hit) hit.last_seen = now();
+          else db.club_presence.push({ visitor_id: key, owner_id: anon ? null : uid, last_seen: now() });
+          return Promise.resolve(ok(null));
+        }
+        return Promise.resolve(ok(null));
+      }
+    },
+    auth: {
+      getSession() {
+        if (anon) return Promise.resolve(ok(null));
+        return Promise.resolve(ok({ user: user, access_token: 'mock' }));
+      },
+      onAuthStateChange() { return function () {}; },
+      sendOtp() { return Promise.resolve(ok({ verificationId: 'mock', isExistingUser: true })); },
+      verifyOtp() { return Promise.resolve(ok({ user: user })); },
+      signInWithPassword({ email } = {}) { return Promise.resolve(ok({ user: Object.assign({}, user, { email: email || user.email }) })); },
+      resetPasswordForEmail() { return Promise.resolve(ok({})); },
+      signInWithOAuth() { return Promise.resolve(ok({ url: '#' })); },
+      signOut() { return Promise.resolve(ok(null)); },
+      handleWorkBuddyCallback() { return Promise.resolve(ok({ user: user })); },
+      handleWechatWebCallback() { return Promise.resolve(ok({ user: user })); }
+    },
+    storage: {
+      sharedPath(_uid, path) { return `mock/${path}`; },
+      upload() { return Promise.resolve(ok({ path: 'mock/avatar.jpg' })); },
+      createSignedUrl() { return Promise.resolve(ok({ signedUrl: '' })); }
+    }
+  };
+
+  window.WorkBuddyCloud = {
+    createWorkBuddyCloud() { return cloud; }
+  };
+
+  /* 本地预览时把开屏说明藏掉，免得每次都挡住页面 */
+  const style = document.createElement('style');
+  style.textContent = '#introModal{display:none!important}';
+
+  /* ?mock=1&only=discuss 只看某一个区块（本地截图用） */
+  const only = params.get('only');
+  if (only) {
+    style.textContent += ` .hero{display:none!important} .section:not(#${only}){display:none!important}`;
+  }
+  document.head.appendChild(style);
+
+  /* ?mock=1&goto=discuss 等布局稳定后再滚到指定区块（本地截图用） */
+  const gotoId = params.get('goto');
+  if (gotoId) {
+    setTimeout(() => {
+      const el = document.getElementById(gotoId);
+      if (el) el.scrollIntoView({ block: 'start' });
+    }, 1600);
+  }
+
+  /* ?mock=1&open=member 直接打开个人中心，open=post 打开发帖框 */
+  const open = params.get('open');  if (open) {
+    setTimeout(() => {
+      if (open === 'member') {
+        const btn = document.querySelector('#profileBtn');
+        if (btn) btn.click();
+      } else if (open === 'post') {
+        const btn = document.querySelector('#newPostBtn');
+        if (btn) btn.click();
+      }
+    }, 1200);
+  }
+
+  console.info('[dev-mock] 假云服务已启用：' + (anon ? '未登录模式' : '已登录模式'));
+})();
