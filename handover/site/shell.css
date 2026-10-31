@@ -2098,3 +2098,19 @@ body.snav-rail .snav-sep { display: none; }
 @media (max-width: 620px) {
   .tp-article { border-radius: 16px; padding: 22px 18px 26px; }
 }
+
+/* ── 03 官方网站：背景换成白底社旗后，cover 会把旗面裁掉大半，
+   加上一层白纱几乎看不见。这里改为完整显示整面旗，遮罩也调薄一点。 ── */
+#years .panel-bg {
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.92;
+}
+
+#years .panel-veil {
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.18) 46%,
+    rgba(250, 249, 246, 0.48) 100%);
+}
