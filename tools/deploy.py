@@ -9,8 +9,10 @@
 服务器：（香港轻量，站点根 /var/www/tinayi）
 """
 
+import hashlib
 import os
 import re
+import shlex
 import sys
 import time
 
@@ -109,17 +111,33 @@ def main():
     cli.connect(HOST, username=USER, password=PWD, timeout=30)
     sftp = cli.open_sftp()
 
+    # 一次性取服务器上这些文件的 md5。
+    # 只比文件大小是不够的：把 main.js?v=23 改成 ?v=24 长度一样，
+    # 早期版本就会误判成"没变"而跳过，改动到了仓库却没上线。
+    remote_md5 = {}
+    rels = [rel for _p, rel in tasks]
+    for i in range(0, len(rels), 200):
+        part = rels[i:i + 200]
+        _in, out, _err = cli.exec_command(
+            'cd %s && md5sum %s 2>/dev/null' % (ROOT, ' '.join(shlex.quote(r) for r in part)), timeout=180)
+        out.channel.recv_exit_status()
+        for line in out.read().decode().splitlines():
+            h, _sep, name = line.partition('  ')
+            if name:
+                remote_md5[name.strip().lstrip('*')] = h.strip()
+
     sent = 0
     sent_bytes = 0
+    skipped = 0
     t0 = time.time()
     for i, (path, rel) in enumerate(tasks, 1):
         remote = ROOT + '/' + rel
         size = os.path.getsize(path)
-        try:
-            if sftp.stat(remote).st_size == size:
-                continue
-        except IOError:
-            pass
+        with open(path, 'rb') as f:
+            local_md5 = hashlib.md5(f.read()).hexdigest()
+        if remote_md5.get(rel) == local_md5:
+            skipped += 1
+            continue
         rdir = os.path.dirname(remote)
         try:
             sftp.stat(rdir)
@@ -155,7 +173,8 @@ def main():
     _code, out, _err = run('curl -s -o /dev/null -w "%{http_code}" https://tinayi.com/')
     cli.close()
 
-    print('\n完成：上传 %d 个文件，%.1f KB，用时 %.1fs' % (sent, sent_bytes / 1024.0, time.time() - t0))
+    print('\n完成：上传 %d 个文件，%.1f KB（%d 个未变，跳过），用时 %.1fs'
+          % (sent, sent_bytes / 1024.0, skipped, time.time() - t0))
     print('首页自检：HTTP %s' % out.strip())
 
 
