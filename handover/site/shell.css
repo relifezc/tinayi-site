@@ -2131,37 +2131,39 @@ body.snav-rail .snav-sep { display: none; }
 }
 .album-edit:hover { border-color: #1f2a44; color: #1f2a44; }
 
-/* ── 16—26 届一共 11 个，纵向排太占地方，改成横向滑动 ── */
-.era-index {
-  flex-direction: row;
-  gap: 10px;
-  overflow-x: auto;
-  padding-bottom: 10px;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-}
-.era-index .era-btn {
-  flex: 0 0 clamp(190px, 22vw, 260px);
-  scroll-snap-align: start;
-}
+/* ── 16—26 届一共 11 个，一屏放不下：
+   做成竖版滚动条，固定高度、能上下滚，每行占满宽度 ── */
+.era-index,
 .era-index--two {
   display: flex;
+  flex-direction: column;
   gap: 10px;
-  overflow-x: auto;
-  padding-bottom: 10px;
-  scroll-snap-type: x proximity;
+  max-height: min(46vh, 360px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 42, 68, 0.28) transparent;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
+.era-index .era-btn,
 .era-index--two .era-btn {
-  flex: 0 0 clamp(190px, 22vw, 260px);
-  scroll-snap-align: start;
+  flex: 0 0 auto;
+  width: 100%;
 }
 .era-index::-webkit-scrollbar,
-.era-index--two::-webkit-scrollbar { height: 6px; }
+.era-index--two::-webkit-scrollbar { width: 6px; }
+.era-index::-webkit-scrollbar-track,
+.era-index--two::-webkit-scrollbar-track { background: transparent; }
 .era-index::-webkit-scrollbar-thumb,
 .era-index--two::-webkit-scrollbar-thumb {
-  background: rgba(31, 42, 68, 0.22);
+  background: rgba(31, 42, 68, 0.26);
   border-radius: 99px;
+}
+.era-index::-webkit-scrollbar-thumb:hover,
+.era-index--two::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 42, 68, 0.42);
 }
 
 /* ── 届内页顶部的规则条 ── */
