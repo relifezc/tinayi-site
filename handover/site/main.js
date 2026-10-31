@@ -612,7 +612,7 @@ function renderAlbums() {
 }
 
 /* 01 的届别索引（卡片，点进去是单独页面） */
-const ERA_LIST = ['18', '19', '20', '21', '22', '23'];
+const ERA_LIST = ['16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26'];
 
 function eraRowsMap() {
   const map = new Map();
@@ -712,16 +712,58 @@ function renderDocsIndex() {
   })));
 }
 
+/* 分组标题的人工修正：只存已审核通过的，未通过的在 club_entries 里待审 */
+const ALBUM_TITLES = Object.create(null);
+let CURRENT_ERA = '';
+
+async function loadAlbumTitles(era) {
+  if (ALBUM_TITLES[era]) return;
+  try {
+    const { data } = await cloud.database.from('club_album_titles').select('grp,title').eq('era', era);
+    const map = {};
+    (data || []).forEach((r) => { map[String(r.grp)] = r.title; });
+    ALBUM_TITLES[era] = map;
+    if (Object.keys(map).length) renderEraPage();
+  } catch (e) {
+    /* 读不到就按原始标题显示，不影响浏览 */
+    ALBUM_TITLES[era] = {};
+  }
+}
+
+async function submitAlbumTitle(idx, cur) {
+  if (typeof state === 'undefined' || !state.user) {
+    alert('请先登录。登录后才能提交标题修改，提交后由站长审核。');
+    return;
+  }
+  const next = window.prompt('这一组的标题改成什么？\n提交后由站长审核，通过才会显示。', cur || '');
+  if (next === null) return;
+  const t = String(next).trim();
+  if (!t || t === cur) return;
+  try {
+    const res = await cloud.database.rpc('club_album_title_submit', {
+      p_era: CURRENT_ERA, p_grp: String(idx), p_title: t
+    });
+    if (res && res.error) throw res.error;
+    alert('已提交「' + t + '」，等站长通过后生效。');
+  } catch (e) {
+    alert('提交失败：' + ((e && e.message) || e));
+  }
+}
+
 function groupHTML(y, i) {
   const keys = Array.isArray(y.photos) ? y.photos : [];
-  const hasTitle = y.title && String(y.title).trim();
-  const label = hasTitle ? String(y.title).trim() : `${y.year}年`;
+  const era = CURRENT_ERA || '';
+  const overridden = (ALBUM_TITLES[era] || {})[String(i)];
+  const rawTitle = overridden || (y.title && String(y.title).trim());
+  const hasTitle = !!rawTitle;
+  const label = hasTitle ? String(rawTitle).trim() : `${y.year}年`;
   return `
     <div class="container album">
       <div class="album-head">
         <span class="album-year">${escapeHTML(label)}</span>
         ${hasTitle && !y.isStatic && !y.noYear ? `<span class="album-year">${escapeHTML(y.year)} 年</span>` : ''}
         <span class="album-count">${keys.length} 张</span>
+        <button class="album-edit" type="button" data-album-edit="${i}" data-album-cur="${escapeHTML(label)}" title="申请修改这一组的标题（需站长审核）">✎ 改标题</button>
       </div>
       ${y.tags ? `<p class="album-tag">${escapeHTML(y.tags)}</p>` : ''}
       <div class="photo-grid" data-grid="eg-${i}"></div>
@@ -732,6 +774,7 @@ function renderEraPage() {
   const host = $('#eraContent');
   if (!host) return;
   const era = qs('era') || '20';
+  CURRENT_ERA = era;
   const items = eraRowsMap().get(era) || [];
 
   const titleEl = $('#eraTitle');
@@ -762,6 +805,11 @@ function renderEraPage() {
   const editBtn = $('#eraEditBtn');
   if (editBtn) editBtn.onclick = () => Entries.open({ kind: 'era', era });
 
+  host.querySelectorAll('[data-album-edit]').forEach((btn) => {
+    btn.onclick = () => submitAlbumTitle(btn.dataset.albumEdit, btn.dataset.albumCur);
+  });
+
+  loadAlbumTitles(era);
   observeReveals(host);
   Entries.renderHosts();
 }

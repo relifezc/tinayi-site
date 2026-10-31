@@ -2114,3 +2114,74 @@ body.snav-rail .snav-sep { display: none; }
     rgba(255, 255, 255, 0.18) 46%,
     rgba(250, 249, 246, 0.48) 100%);
 }
+
+/* ── 01 合册：每组标题旁的「改标题」入口（提交后由站长审核） ── */
+.album-head { flex-wrap: wrap; }
+.album-edit {
+  margin-left: 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 1.7;
+  color: #5a6478;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s;
+}
+.album-edit:hover { border-color: #1f2a44; color: #1f2a44; }
+
+/* ── 16—26 届一共 11 个，纵向排太占地方，改成横向滑动 ── */
+.era-index {
+  flex-direction: row;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.era-index .era-btn {
+  flex: 0 0 clamp(190px, 22vw, 260px);
+  scroll-snap-align: start;
+}
+.era-index--two {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.era-index--two .era-btn {
+  flex: 0 0 clamp(190px, 22vw, 260px);
+  scroll-snap-align: start;
+}
+.era-index::-webkit-scrollbar,
+.era-index--two::-webkit-scrollbar { height: 6px; }
+.era-index::-webkit-scrollbar-thumb,
+.era-index--two::-webkit-scrollbar-thumb {
+  background: rgba(31, 42, 68, 0.22);
+  border-radius: 99px;
+}
+
+/* ── 届内页顶部的规则条 ── */
+.page-rule {
+  margin: 22px 0 8px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #1f2a44;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.95;
+  color: #3a4459;
+}
+.page-rule b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #1f2a44;
+}
+.page-rule ul { margin: 0; padding-left: 18px; }
+.page-rule li { margin: 3px 0; }

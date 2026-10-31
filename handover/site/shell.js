@@ -287,7 +287,7 @@
       标题、文字解说、图片都可以填。提交后由站长审核，通过后才会显示在页面上。
     </p>
     <p class="modal-rule" id="contribRule">
-      <b>站规</b>：禁止黄赌毒与漏点图片，这类内容不会通过；图片请只传社团相关的正常照片。
+      <b>站规</b>：禁止黄赌毒与漏点图片，这类内容不会通过。
     </p>
     <form id="contribForm" novalidate>
       <div class="field">
