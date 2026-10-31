@@ -1,6 +1,6 @@
 {
  "date": "2026-10-31",
- "snapshotAt": "2026-10-31T17:56:06",
+ "snapshotAt": "2026-10-31T17:58:20",
  "siteCodeCommit": "d9382a8",
  "bytes": 50008,
  "note": "数据库全量快照。每周一份，覆盖 latest/db.json，旧版本在分支历史里。"
