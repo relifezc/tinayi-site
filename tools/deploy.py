@@ -10,6 +10,7 @@
 """
 
 import os
+import re
 import sys
 import time
 
@@ -52,6 +53,32 @@ def asset_files(subdirs):
                 rel = os.path.relpath(p, LOCAL).replace('\\', '/')
                 out.append((p, rel))
     return out
+
+
+REF_RE = re.compile(r"assets/[A-Za-z0-9_\-/\.]+?\.(?:jpg|jpeg|png|webp|gif|svg)", re.I)
+
+
+def check_missing_assets(cli):
+    """代码里引用了、服务器上却没有的图片。
+
+    换图忘传、改了路径没传文件，这类问题上线后就是破图，而且很难一眼看出来。
+    这里一次性列出服务器 assets 目录，本地比对，不逐个 stat。
+    """
+    refs = set()
+    for path, _rel in code_files():
+        if not path.lower().endswith(('.html', '.js', '.css')):
+            continue
+        try:
+            with open(path, encoding='utf-8', errors='ignore') as f:
+                refs.update(REF_RE.findall(f.read()))
+        except OSError:
+            continue
+    if not refs:
+        return []
+
+    _in, out, _err = cli.exec_command('cd %s && find assets -type f' % ROOT, timeout=120)
+    remote = set(out.read().decode().split())
+    return sorted(r for r in refs if r not in remote)
 
 
 def main():
@@ -114,6 +141,16 @@ def main():
 
     # 保险：站点目录必须可读可进入
     run('chmod 755 %s && find %s -type d -exec chmod 755 {} +' % (ROOT, ROOT))
+
+    # 防呆：代码里引用了本地存在、服务器上却没有的图片 → 上线就是破图
+    missing = check_missing_assets(cli)
+    if missing:
+        print('\n注意：有 %d 张图服务器上没有，线上会显示破图' % len(missing))
+        for m in missing[:15]:
+            print('   %s' % m)
+        if len(missing) > 15:
+            print('   ...还有 %d 张' % (len(missing) - 15))
+        print('   传图：python tools/deploy.py %s' % ' '.join(sorted({m.split('/')[1] for m in missing if m.startswith('assets/') and len(m.split('/')) > 2})))
 
     _code, out, _err = run('curl -s -o /dev/null -w "%{http_code}" https://tinayi.com/')
     cli.close()
