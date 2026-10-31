@@ -1,10 +1,13 @@
 name: 部署到线上
 
 # 推送到 main 分支就自动上线。
-# 仓库 → Settings → Secrets and variables → Actions 里加三个密钥：
+#
+# ⚠ 现在还没配密钥，所以整条流水线会自动跳过（显示为跳过而非失败）。
+# 要用它，去 仓库 → Settings → Secrets and variables → Actions 加三项：
 #   SERVER_HOST     43.103.55.5
 #   SERVER_USER     root
 #   SERVER_SSH_KEY  服务器私钥（整段，含 BEGIN/END 行）
+# 加完这三项，下一次推送就会真的开始部署。
 #
 # 注意：这里刻意**不加** --delete。
 # 站点根目录下还有 assets/ 和 uploads/（420MB 图片 + 用户上传），
@@ -25,10 +28,22 @@ jobs:
     concurrency:
       group: deploy-tinayi
       cancel-in-progress: true
+    env:
+      READY: ${{ secrets.SERVER_HOST != '' }}
     steps:
+      - name: 检查密钥是否已配置
+        run: |
+          if [ "$READY" != "true" ]; then
+            echo "::notice::还没配置服务器密钥，本次跳过部署。用 ship.bat 手动部署即可。"
+          else
+            echo "密钥已配置，开始部署。"
+          fi
+
       - uses: actions/checkout@v4
+        if: env.READY == 'true'
 
       - name: 上传站点代码
+        if: env.READY == 'true'
         uses: burnett01/rsync-deployments@7.0.1
         with:
           switches: -rlptvz --chmod=D755,F644
@@ -39,6 +54,7 @@ jobs:
           remote_key: ${{ secrets.SERVER_SSH_KEY }}
 
       - name: 线上自检
+        if: env.READY == 'true'
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SERVER_HOST }}
