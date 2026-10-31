@@ -472,6 +472,7 @@ function renderYears() {
   renderSillyIndex();
   renderDocsIndex();
   updateStats();
+  bumpViews();
 }
 
 function updateStats() {
@@ -482,6 +483,28 @@ function updateStats() {
   setText('#statYears', new Set(years.map((y) => y.era || '20')).size);
   setText('#statGroup', photos);
   setText('#statAll', all);
+}
+
+/* 首页浏览量：同一次会话只 +1，之后只读；数字只做展示，不参与权限 */
+function bumpViews() {
+  const el = document.querySelector('#statViews');
+  if (!el || typeof cloud === 'undefined' || !cloud) return;
+
+  let counted = false;
+  try { counted = sessionStorage.getItem('club_view_counted') === '1'; } catch (e) {}
+
+  const call = counted
+    ? cloud.database.rpc('club_view_get', { p_key: 'home' })
+    : cloud.database.rpc('club_view_hit', { p_key: 'home' });
+
+  Promise.resolve(call).then((res) => {
+    const n = res && res.data;
+    if (typeof n === 'number') {
+      el.textContent = n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + ' 万' : String(n);
+      el.title = n.toLocaleString('zh-CN') + ' 次浏览';
+    }
+    if (!counted) { try { sessionStorage.setItem('club_view_counted', '1'); } catch (e) {} }
+  }).catch(() => { /* 统计失败不影响页面 */ });
 }
 
 function eraLabel(era) {
