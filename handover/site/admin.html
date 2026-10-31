@@ -152,6 +152,30 @@
     white-space: nowrap;
   }
   .adm-tag.is-owner { color: #fff; background: var(--ink); border-color: var(--ink); }
+
+  /* 授予 / 撤销审核权的小按钮 */
+  .adm-grant {
+    margin-top: 6px;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #5a6478;
+    cursor: pointer;
+    transition: border-color .18s, color .18s, background .18s;
+  }
+  .adm-grant:hover { border-color: var(--ink); color: var(--ink); }
+  .adm-grant.is-on { color: #8a3b3b; border-color: #e3c7c7; background: #fdf6f6; }
+  .adm-grant.is-on:hover { border-color: #b45454; color: #b45454; }
+  .adm-grant.is-self {
+    display: inline-block;
+    color: #8a8f9c;
+    border-style: dashed;
+    cursor: default;
+  }
+  .adm-grant:disabled { opacity: .6; cursor: default; }
   .adm-tag.is-admin { color: #7a5c23; background: #f6efe1; border-color: #e8dcc4; }
   .adm-tag.is-del { color: var(--danger); background: #fdeeea; border-color: #f4cfc6; }
   .adm-tag.is-live { color: #1f6b4a; background: #eaf7f0; border-color: #cbe8d9; }
@@ -340,7 +364,7 @@
 <script src="shell.js?v=17"></script>
 <script src="main.js?v=24"></script>
 <script src="social.js?v=2"></script>
-<script src="admin.js?v=1"></script>
+<script src="admin.js?v=2"></script>
 <script src="bgm.js?v=12"></script>
 </body>
 </html>

@@ -144,6 +144,39 @@
     return `<span class="adm-ava adm-ava--ph">${esc(ch)}</span>`;
   }
 
+  function grantBtnHTML(r) {
+    if (r.adminRole === 'owner') {
+      return '<span class="adm-grant is-self">站长</span>';
+    }
+    if (r.adminRole) {
+      return `<button class="adm-grant is-on" type="button" data-admin-set="none" data-uid="${esc(r.id)}" data-name="${esc(r.email || r.nickname || '')}">撤销审核权</button>`;
+    }
+    return `<button class="adm-grant" type="button" data-admin-set="reviewer" data-uid="${esc(r.id)}" data-name="${esc(r.email || r.nickname || '')}">设为审核员</button>`;
+  }
+
+  async function setAdminRole(btn) {
+    const role = btn.dataset.adminSet;
+    const who = btn.dataset.name || '这个账号';
+    const tip = role === 'none'
+      ? `撤销「${who}」的审核权？撤销后对方就看不到待审内容了。`
+      : `把「${who}」设为审核员？对方将能通过 / 驳回所有待审的投稿和图片。`;
+    if (!confirm(tip)) return;
+
+    btn.disabled = true;
+    const oldText = btn.textContent;
+    btn.textContent = '处理中…';
+    try {
+      const { data, error } = await cloud.database.rpc('club_admin_set', { p_uid: btn.dataset.uid, p_role: role });
+      if (error) throw error;
+      btn.textContent = role === 'none' ? '已撤销' : '已授权';
+      await load();
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = oldText;
+      alert('没改成：' + ((e && e.message) || e));
+    }
+  }
+
   function rowHTML(r) {
     const name = r.nickname || (r.email ? String(r.email).split('@')[0] : '未命名');
     const phone = r.phone ? r.phone : '未绑手机号';
@@ -154,6 +187,7 @@
           <div class="adm-name">
             <b title="${esc(name)}">${esc(name)}</b>
             <div class="adm-tags">${tagHTML(r)}</div>
+            ${grantBtnHTML(r)}
           </div>
         </div>
         <div class="adm-acct adm-col-acct">
@@ -232,6 +266,10 @@
         sortKey = btn.dataset.sort;
         renderTable();
       });
+    });
+
+    Array.from(tableEl.querySelectorAll('[data-admin-set]')).forEach((btn) => {
+      btn.addEventListener('click', () => setAdminRole(btn));
     });
   }
 
