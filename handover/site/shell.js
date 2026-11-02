@@ -33,12 +33,21 @@
     { n: '06', label: '旅行游记', href: 'travel.html', panel: null }
   ];
 
-  /* 「我的」那一组：消息 / 好友 / 收藏 / 申请进度 */
+  /* 「我的」那一组：消息 / 好友 / 收藏 / 申请进度。
+     图标用内联 SVG 描边图，比原来的 ✉ ★ 字符干净，也和正文的线条感一致 */
+  const MINE_ICO = {
+    msg: '<path d="M3 6.4h14v11.2H3z"/><path d="M3.3 7l6.7 4.9L16.7 7"/>',
+    friend: '<circle cx="7.8" cy="7.4" r="2.6"/><path d="M2.9 15.9c.5-2.5 2.5-4 4.9-4s4.4 1.5 4.9 4"/><path d="M13.5 6.1a2.2 2.2 0 010 4.2"/><path d="M14.9 11.9c1.3.6 2.1 1.7 2.4 3.4"/>',
+    star: '<path d="M10 3.6l2 4.1 4.5.7-3.3 3.2.8 4.5-4-2.1-4 2.1.8-4.5-3.3-3.2 4.5-.7z"/>',
+    clock: '<circle cx="10" cy="10" r="6.4"/><path d="M10 6.4v4l2.6 1.6"/>'
+  };
+
   const NAV_MINE = [
-    { n: '90', icon: '✉', label: '消息', href: 'notices.html', badge: 'snavNoticeCount' },
-    { n: '93', icon: '☺', label: '好友', href: 'friends.html', badge: 'snavFriendCount' },
-    { n: '91', icon: '★', label: '收藏', href: 'favorites.html' },
-    { n: '92', icon: '⧗', label: '申请进度', href: 'requests.html' }
+    { n: '90', ico: 'msg', label: '消息', href: 'notices.html', badge: 'snavNoticeCount' },
+    { n: '93', ico: 'friend', label: '好友', href: 'friends.html', badge: 'snavFriendCount' },
+    { n: '91', ico: 'star', label: '收藏', href: 'favorites.html' },
+    /* 站长才有的红点：有人提交删除 / 侵权申请，数字挂在这里 */
+    { n: '92', ico: 'clock', label: '申请进度', href: 'requests.html', badge: 'snavRequestCount' }
   ];
 
   const RAIL_KEY = 'club_snav_rail';
@@ -57,17 +66,25 @@
         </span>
       </a>
       <nav class="snav-links" aria-label="版块导航">
-        ${NAV.map((it) => `
-          <a class="snav-link${it.n === active ? ' is-active' : ''}" href="${it.href}"
-             ${it.panel ? `data-panel="${it.panel}"` : ''} data-n="${it.n}">
-            <i class="snav-ini">${it.label.slice(0, 1)}</i><span>${it.label}</span>
-          </a>`).join('')}
-        <span class="snav-sep">我的</span>
-        ${NAV_MINE.map((it) => `
-          <a class="snav-link${it.n === active ? ' is-active' : ''}" href="${it.href}" data-n="${it.n}">
-            <i class="snav-ico">${it.icon}</i><span>${it.label}</span>
-            ${it.badge ? `<b class="snav-badge is-hidden" id="${it.badge}">0</b>` : ''}
-          </a>`).join('')}
+        <div class="snav-group">
+          ${NAV.map((it) => `
+            <a class="snav-link${it.n === active ? ' is-active' : ''}" href="${it.href}"
+               ${it.panel ? `data-panel="${it.panel}"` : ''} data-n="${it.n}">
+              <i class="snav-ini">${it.label.slice(0, 1)}</i><span>${it.label}</span>
+            </a>`).join('')}
+        </div>
+        <div class="snav-group snav-group--mine">
+          <span class="snav-divider"><i></i><i class="snav-wist" aria-hidden="true"></i><span>我的</span><i></i></span>
+          ${NAV_MINE.map((it) => `
+            <a class="snav-link${it.n === active ? ' is-active' : ''}" href="${it.href}" data-n="${it.n}">
+              <i class="snav-ico">
+                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor"
+                     stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${MINE_ICO[it.ico]}</svg>
+              </i>
+              <span>${it.label}</span>
+              ${it.badge ? `<b class="snav-badge is-hidden" id="${it.badge}">0</b>` : ''}
+            </a>`).join('')}
+        </div>
       </nav>
       <div class="snav-foot">
         <button class="snav-btn is-primary" id="editBtn" type="button" data-short="投稿"><span>＋ 投稿</span></button>

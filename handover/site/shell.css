@@ -377,6 +377,11 @@ body.snav-rail.has-snav .bgm-btn { left: calc(var(--snav-rail) + 16px); }
     color: var(--ink-2);
   }
   body.has-snav .snav-link.is-active i.snav-ini { color: #fff; }
+  body.has-snav .snav-divider { display: none; }
+  body.has-snav .snav-group--mine {
+    margin-top: 8px; padding-top: 10px;
+    border-top: 1px solid var(--snav-line);
+  }
   body.has-snav .bgm-btn { left: calc(var(--snav-rail) + 16px); }
 }
 
@@ -407,6 +412,8 @@ body.snav-rail.has-snav .bgm-btn { left: calc(var(--snav-rail) + 16px); }
   body.has-snav .snav-mini { grid-template-columns: 1fr 1fr; }
   body.has-snav .snav-foot::before,
   body.has-snav .snav-foot::after { display: block; }
+  body.has-snav .snav-divider { display: flex; }
+  body.has-snav .snav-group--mine { margin-top: 15px; padding-top: 3px; border-top: 0; }
   body.has-snav .bgm-btn { left: 16px; }
 }
 
@@ -2080,6 +2087,34 @@ a.sc-item:hover { transform: translateY(-2px); border-color: rgba(20, 22, 28, 0.
 .sc-badge.is-ok { border-color: rgba(47, 125, 79, 0.36); background: rgba(226, 243, 232, 0.8); color: #276443; }
 .sc-badge.is-no { border-color: rgba(160, 60, 60, 0.34); background: rgba(250, 231, 231, 0.8); color: #8d3030; }
 
+/* 站长有待处理申请时，条子换成提醒色 */
+.sc-admin-bar.is-alert {
+  border-color: rgba(178, 58, 58, 0.34);
+  background: rgba(252, 240, 238, 0.92);
+}
+.sc-admin-bar.is-alert p { color: #7a3b34; }
+.sc-admin-bar.is-alert b { color: #8d2f26; }
+.sc-alert-num {
+  display: inline-block; min-width: 20px; padding: 0 6px; margin: 0 1px;
+  border-radius: 999px; background: #b23a3a; color: #fff;
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  line-height: 18px; text-align: center;
+}
+
+/* 回收站：删掉的投稿在这里躺着，点一下就回去 */
+.sc-recycle { margin: 0 0 20px; }
+.sc-recycle-head {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin: 0 2px 10px;
+}
+.sc-recycle-head b { font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; }
+.sc-recycle-head span { font-size: 12px; color: var(--muted); }
+.sc-item--del {
+  border-style: dashed;
+  background: rgba(252, 250, 253, 0.86);
+}
+.sc-item--del .sc-item-body { color: var(--muted); }
+
 .sc-empty { padding: 44px 20px; text-align: center; color: var(--muted); font-size: 13px; line-height: 2; }
 .sc-empty a { color: var(--ink); }
 
@@ -2093,21 +2128,77 @@ a.sc-item:hover { transform: translateY(-2px); border-color: rgba(20, 22, 28, 0.
 .sc-lock h2 { margin: 10px 0 12px; font-size: 20px; font-weight: 500; }
 .sc-lock p { margin: 0 0 18px; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
 
-/* 导航里的三个新入口 */
-.snav-sep {
-  margin: 10px 12px 6px;
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.2em; color: var(--muted);
-  opacity: 0.75;
+/* 导航里的「我的」那一组 */
+.snav-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
+.snav-group--mine { margin-top: 15px; padding-top: 3px; }
+/* 这一组的右下角压一枝很淡的紫藤，当花纹用，不盖字 */
+.snav-group--mine::after {
+  content: '';
+  position: absolute;
+  right: -11px;
+  bottom: -20px;
+  width: 80px;
+  height: 84px;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDYwIDY0Ij4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzNiMmQ5IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjgiPgo8cGF0aCBkPSJNNTkgNkM0OCA5IDM5IDE0IDMzIDE5Ii8+CjxwYXRoIGQ9Ik0zMyAxOWMtMyA2LTQgMTUtNSAyNSIvPgo8cGF0aCBkPSJNMzMgMTljMiA3IDYgMTMgMTIgMTgiLz4KPHBhdGggZD0iTTQzIDExYzAgNiAxIDExIDMgMTYiLz4KPC9nPgo8Y2lyY2xlIGN4PSI5LjkiIGN5PSIyNi4wIiByPSIxLjciIGZpbGw9IiNiN2EwZDgiLz48Y2lyY2xlIGN4PSIxNC4wIiBjeT0iMjYuMCIgcj0iMS43IiBmaWxsPSIjYTU4YmM5Ii8+PGNpcmNsZSBjeD0iMTguMSIgY3k9IjI2LjAiIHI9IjEuNyIgZmlsbD0iI2NiYmJlNiIvPjxjaXJjbGUgY3g9IjEwLjYiIGN5PSIyOS42IiByPSIxLjYiIGZpbGw9IiNhNThiYzkiLz48Y2lyY2xlIGN4PSIxNC41IiBjeT0iMjkuNiIgcj0iMS42IiBmaWxsPSIjY2JiYmU2Ii8+PGNpcmNsZSBjeD0iMTguNCIgY3k9IjI5LjYiIHI9IjEuNiIgZmlsbD0iIzlhN2ZjMCIvPjxjaXJjbGUgY3g9IjEzLjIiIGN5PSIzMy4yIiByPSIxLjUiIGZpbGw9IiNjYmJiZTYiLz48Y2lyY2xlIGN4PSIxNi45IiBjeT0iMzMuMiIgcj0iMS41IiBmaWxsPSIjOWE3ZmMwIi8+PGNpcmNsZSBjeD0iMTMuOCIgY3k9IjM2LjgiIHI9IjEuMyIgZmlsbD0iIzlhN2ZjMCIvPjxjaXJjbGUgY3g9IjE3LjEiIGN5PSIzNi44IiByPSIxLjMiIGZpbGw9IiNiN2EwZDgiLz48Y2lyY2xlIGN4PSIxNi4wIiBjeT0iNDAuNCIgcj0iMS4xIiBmaWxsPSIjYjdhMGQ4Ii8+CjxjaXJjbGUgY3g9IjI1LjkiIGN5PSIxOS4wIiByPSIxLjciIGZpbGw9IiNiN2EwZDgiLz48Y2lyY2xlIGN4PSIzMC4wIiBjeT0iMTkuMCIgcj0iMS43IiBmaWxsPSIjYTU4YmM5Ii8+PGNpcmNsZSBjeD0iMzQuMSIgY3k9IjE5LjAiIHI9IjEuNyIgZmlsbD0iI2NiYmJlNiIvPjxjaXJjbGUgY3g9IjI2LjMiIGN5PSIyMi42IiByPSIxLjYiIGZpbGw9IiNhNThiYzkiLz48Y2lyY2xlIGN4PSIzMC4yIiBjeT0iMjIuNiIgcj0iMS42IiBmaWxsPSIjY2JiYmU2Ii8+PGNpcmNsZSBjeD0iMzQuMSIgY3k9IjIyLjYiIHI9IjEuNiIgZmlsbD0iIzlhN2ZjMCIvPjxjaXJjbGUgY3g9IjI4LjUiIGN5PSIyNi4yIiByPSIxLjUiIGZpbGw9IiNjYmJiZTYiLz48Y2lyY2xlIGN4PSIzMi4zIiBjeT0iMjYuMiIgcj0iMS41IiBmaWxsPSIjOWE3ZmMwIi8+PGNpcmNsZSBjeD0iMjkuMCIgY3k9IjI5LjgiIHI9IjEuMyIgZmlsbD0iIzlhN2ZjMCIvPjxjaXJjbGUgY3g9IjMyLjMiIGN5PSIyOS44IiByPSIxLjMiIGZpbGw9IiNiN2EwZDgiLz48Y2lyY2xlIGN4PSIzMC44IiBjeT0iMzMuNCIgcj0iMS4xIiBmaWxsPSIjYjdhMGQ4Ii8+CjxjaXJjbGUgY3g9IjQyLjkiIGN5PSIyNy4wIiByPSIxLjciIGZpbGw9IiNiN2EwZDgiLz48Y2lyY2xlIGN4PSI0Ny4wIiBjeT0iMjcuMCIgcj0iMS43IiBmaWxsPSIjYTU4YmM5Ii8+PGNpcmNsZSBjeD0iNTEuMSIgY3k9IjI3LjAiIHI9IjEuNyIgZmlsbD0iI2NiYmJlNiIvPjxjaXJjbGUgY3g9IjQyLjciIGN5PSIzMC42IiByPSIxLjYiIGZpbGw9IiNhNThiYzkiLz48Y2lyY2xlIGN4PSI0Ni42IiBjeT0iMzAuNiIgcj0iMS42IiBmaWxsPSIjY2JiYmU2Ii8+PGNpcmNsZSBjeD0iNTAuNSIgY3k9IjMwLjYiIHI9IjEuNiIgZmlsbD0iIzlhN2ZjMCIvPjxjaXJjbGUgY3g9IjQ0LjQiIGN5PSIzNC4yIiByPSIxLjUiIGZpbGw9IiNjYmJiZTYiLz48Y2lyY2xlIGN4PSI0OC4xIiBjeT0iMzQuMiIgcj0iMS41IiBmaWxsPSIjOWE3ZmMwIi8+PGNpcmNsZSBjeD0iNDQuMSIgY3k9IjM3LjgiIHI9IjEuMyIgZmlsbD0iIzlhN2ZjMCIvPjxjaXJjbGUgY3g9IjQ3LjQiIGN5PSIzNy44IiByPSIxLjMiIGZpbGw9IiNiN2EwZDgiLz48Y2lyY2xlIGN4PSI0NS40IiBjeT0iNDEuNCIgcj0iMS4xIiBmaWxsPSIjYjdhMGQ4Ii8+CjxjaXJjbGUgY3g9IjExLjEiIGN5PSIzMy4wIiByPSIxLjYiIGZpbGw9IiNiN2EwZDgiLz48Y2lyY2xlIGN4PSIxNC45IiBjeT0iMzMuMCIgcj0iMS42IiBmaWxsPSIjYTU4YmM5Ii8+PGNpcmNsZSBjeD0iMTEuOCIgY3k9IjM2LjYiIHI9IjEuNCIgZmlsbD0iI2E1OGJjOSIvPjxjaXJjbGUgY3g9IjE1LjMiIGN5PSIzNi42IiByPSIxLjQiIGZpbGw9IiNjYmJiZTYiLz48Y2lyY2xlIGN4PSIxNC4wIiBjeT0iNDAuMiIgcj0iMS4xIiBmaWxsPSIjY2JiYmU2Ii8+Cjwvc3ZnPg==") no-repeat right bottom / contain;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+.snav-group--mine .snav-link { position: relative; z-index: 1; }
+
+/* 分组分隔：一道淡紫细线 + 中间的字，右端抽一枝紫藤垂下来 */
+.snav-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 9px 14px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.26em;
+  color: #9c8ab8;
+  user-select: none;
+}
+.snav-divider i { flex: 1 1 auto; height: 1px; }
+/* 「我的」标签前面挂一小串紫藤，上端贴着分隔线 */
+.snav-divider i.snav-wist {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 28px;
+  margin: -6px 0 -2px;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIzNCIgdmlld0JveD0iMCAwIDI0IDM0Ij4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmRhYWQ0IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTEyIDBjMCAzIC40IDUgMS42IDciLz4KPC9nPgo8Y2lyY2xlIGN4PSI1LjQiIGN5PSI4IiByPSIzIiBmaWxsPSIjYjdhMGQ4Ii8+PGNpcmNsZSBjeD0iMTIuMCIgY3k9IjgiIHI9IjMiIGZpbGw9IiNhNThiYzkiLz48Y2lyY2xlIGN4PSIxOC42IiBjeT0iOCIgcj0iMyIgZmlsbD0iI2NiYmJlNiIvPjxjaXJjbGUgY3g9IjUuOCIgY3k9IjEyLjQiIHI9IjIuOCIgZmlsbD0iI2E1OGJjOSIvPjxjaXJjbGUgY3g9IjEyLjAiIGN5PSIxMi40IiByPSIyLjgiIGZpbGw9IiNjYmJiZTYiLz48Y2lyY2xlIGN4PSIxOC4yIiBjeT0iMTIuNCIgcj0iMi44IiBmaWxsPSIjOWE3ZmMwIi8+PGNpcmNsZSBjeD0iOS4yIiBjeT0iMTYuOCIgcj0iMi41IiBmaWxsPSIjY2JiYmU2Ii8+PGNpcmNsZSBjeD0iMTQuOCIgY3k9IjE2LjgiIHI9IjIuNSIgZmlsbD0iIzlhN2ZjMCIvPjxjaXJjbGUgY3g9IjkuNiIgY3k9IjIxLjIwMDAwMDAwMDAwMDAwMyIgcj0iMi4xIiBmaWxsPSIjOWE3ZmMwIi8+PGNpcmNsZSBjeD0iMTQuNCIgY3k9IjIxLjIwMDAwMDAwMDAwMDAwMyIgcj0iMi4xIiBmaWxsPSIjYjdhMGQ4Ii8+PGNpcmNsZSBjeD0iMTIuMCIgY3k9IjI1LjYiIHI9IjEuNyIgZmlsbD0iI2I3YTBkOCIvPgo8L3N2Zz4=") no-repeat center top / contain;
+  opacity: 0.9;
+}
+.snav-divider i:first-child { background: linear-gradient(90deg, rgba(184, 163, 212, 0), rgba(184, 163, 212, 0.72)); }
+.snav-divider i:last-child { background: linear-gradient(90deg, rgba(184, 163, 212, 0.72), rgba(184, 163, 212, 0)); }
+
+
+/* 「我的」里的图标换成线性 SVG，比字符图标整齐 */
+.snav-link i.snav-ico { display: flex; align-items: center; }
+.snav-link i.snav-ico svg { width: 17px; height: 17px; display: block; }
+.snav-group--mine .snav-link { padding: 7px 10px; }
+.snav-group--mine .snav-link span { font-size: 13px; }
+.snav-group--mine .snav-link i.snav-ico { color: #a58cc9; }
+.snav-group--mine .snav-link:hover i.snav-ico { color: #8b6fb4; }
+.snav-group--mine .snav-link.is-active i.snav-ico { color: rgba(255, 255, 255, 0.85); }
+
 .snav-link .snav-badge {
   margin-left: auto; min-width: 16px; height: 16px; padding: 0 4px;
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 999px; background: #c2503f; color: #fff;
   font-family: var(--mono); font-size: 9.5px; font-style: normal;
 }
-@media (max-width: 820px) { .snav-sep { display: none; } }
-.snav-link i.snav-ico { font-size: 11px; font-style: normal; opacity: 0.9; }
-body.snav-rail .snav-sep { display: none; }
+/* 收起成轨道（76px）时放不下分隔线和花枝，改成一条细线 */
+body.snav-rail .snav-divider { display: none; }
+body.snav-rail .snav-group--mine {
+  margin-top: 8px; padding-top: 10px;
+  border-top: 1px solid var(--snav-line);
+}
 
 /* 讨论版置顶规则 */
 .discuss-rules {

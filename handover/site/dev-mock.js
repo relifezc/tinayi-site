@@ -49,7 +49,15 @@
     /* 投稿库：一条自己发的、一条别人发的，用来试「删除这篇」 */
     club_entries: [
       { id: 9001, kind: 'travel', era: '', title: 'mock 游记 · 我自己发的', body: '这是本地预览用的假游记，用来试删帖按钮。\n\n第二段。', images: [], owner_id: uid, author_name: '阿澈', status: 'approved', created_at: '2026-10-30T10:00:00Z' },
-      { id: 9002, kind: 'travel', era: '', title: 'mock 游记 · 别人发的', body: '这条是别人的，用来试站长按钮。', images: [], owner_id: 'other-1', author_name: '小满', status: 'approved', created_at: '2026-10-30T11:00:00Z' }
+      { id: 9002, kind: 'travel', era: '', title: 'mock 游记 · 别人发的', body: '这条是别人的，用来试站长按钮。', images: [], owner_id: 'other-1', author_name: '小满', status: 'approved', created_at: '2026-10-30T11:00:00Z' },
+      /* 回收站里躺着的两条：一条自己删的、一条管理员删的 */
+      { id: 9003, kind: 'silly', era: '21', title: 'mock · 自己删掉的照片', body: '', images: [], owner_id: uid, author_name: '阿澈', status: 'deleted', status_before: 'approved', deleted_at: '2026-10-30T09:10:00Z', deleted_by: uid, created_at: '2026-09-01T10:00:00Z' },
+      { id: 9004, kind: 'travel', era: '', title: 'mock · 被管理员删掉的游记', body: '', images: [], owner_id: uid, author_name: '阿澈', status: 'deleted', status_before: 'approved', deleted_at: '2026-10-29T18:00:00Z', deleted_by: '9f5524fd-0000-0000-0000-000000000000', created_at: '2026-08-12T10:00:00Z' }
+    ],
+    /* 删除 / 侵权申请：站长在「申请进度」上能看到红点 */
+    club_takedowns: [
+      { id: 1, owner_id: 'other-2', applicant_name: '老K', reason_type: 'infringe', target_kind: 'photo', target_key: 'p12', target_title: '2020 夏日祭合影', target_thumb: '', reason: '这张里我不太想出镜', status: 'pending', created_at: '2026-10-30T12:00:00Z' },
+      { id: 2, owner_id: 'other-3', applicant_name: '小满', reason_type: 'delete', target_kind: 'entry', target_key: 'e-9002', target_title: 'mock 游记 · 别人发的', target_thumb: '', reason: '写错人了', status: 'pending', created_at: '2026-10-30T13:10:00Z' }
     ]
   };
 
@@ -138,10 +146,32 @@
             window.__mockDelete.push({ id: id, ok: false });
             return Promise.resolve(fail('只能删自己发的', '42501'));
           }
-          db.club_entries = db.club_entries.filter((r) => Number(r.id) !== id);
+          /* 和线上一样是软删除：只打标记，行还在 */
+          hit.status_before = hit.status;
+          hit.status = 'deleted';
+          hit.deleted_at = now();
+          hit.deleted_by = uid;
           window.__mockDelete.push({ id: id, ok: true, by: hit.owner_id === uid ? 'author' : 'admin' });
           console.info('[dev-mock] club_entry_delete ok id=' + id + ' by=' + (hit.owner_id === uid ? 'author' : 'admin'));
-          return Promise.resolve(ok({ ok: true, id: id }));
+          return Promise.resolve(ok({ ok: true, id: id, by: 'author' }));
+        }
+        if (name === 'club_entry_restore') {
+          const id = args && Number(args.p_id);
+          const hit = (db.club_entries || []).find((r) => Number(r.id) === id);
+          if (!hit) return Promise.resolve(fail('这条内容已经不在了，刷新看看', '22023'));
+          if (hit.status !== 'deleted') return Promise.resolve(fail('这条现在没被删，不用恢复', '22023'));
+          if (hit.owner_id !== uid && !boss) return Promise.resolve(fail('只能恢复自己发的', '42501'));
+          const mine = hit.deleted_by === hit.owner_id;
+          hit.status = mine ? (hit.status_before || 'approved') : 'pending';
+          hit.deleted_at = null;
+          hit.deleted_by = null;
+          hit.status_before = null;
+          console.info('[dev-mock] club_entry_restore ok id=' + id + ' -> ' + hit.status);
+          return Promise.resolve(ok({ ok: true, id: id, status: hit.status, re_review: !mine }));
+        }
+        if (name === 'club_takedowns_admin') {
+          const rows = (db.club_takedowns || []).filter((r) => !args || !args.p_status || args.p_status === 'all' || r.status === args.p_status);
+          return Promise.resolve(ok({ items: rows }));
         }
         if (name === 'club_stats') {
           return Promise.resolve(ok({

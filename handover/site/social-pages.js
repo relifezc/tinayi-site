@@ -263,17 +263,103 @@
     return await S.myTakedowns();
   }
 
+  /* ---------- 回收站：删掉的投稿还留着，能随时捞回来 ---------- */
+
+  const ENTRY_KIND = {
+    travel: '旅行游记', silly: '个人照片', visual: '设计形象',
+    era: '社团合照', docs: '历史文档', identity: '社团视觉 · 形象'
+  };
+
+  async function loadDeleted(isAdmin) {
+    const db = (typeof cloud !== 'undefined' && cloud) ? cloud : null;
+    if (!db) return [];
+    const me = ME();
+    let q = db.database
+      .from('club_entries')
+      .select('id, kind, era, title, created_at, deleted_at, deleted_by, owner_id, author_name, status_before')
+      .eq('status', 'deleted')
+      .order('deleted_at', { ascending: false })
+      .limit(60);
+    /* 站长能看到全站的，普通同学只看自己那份 */
+    if (!isAdmin) q = q.eq('owner_id', me.id);
+    const { data, error } = await q;
+    if (error) throw error;
+    return data || [];
+  }
+
+  function deletedMarkup(list, isAdmin) {
+    if (!list.length) return '';
+    const me = ME();
+    return `
+      <div class="sc-recycle">
+        <div class="sc-recycle-head">
+          <b>回收站</b>
+          <span>删掉的 ${list.length} 条还在，点「恢复」就能放回去</span>
+        </div>
+        <div class="sc-list">
+          ${list.map((r) => {
+            const mine = me && String(r.owner_id) === String(me.id);
+            const byAdmin = Boolean(r.deleted_by && String(r.deleted_by) !== String(r.owner_id));
+            return `
+            <div class="sc-item sc-item--del">
+              <div class="sc-item-main">
+                <span class="sc-item-kicker">
+                  ${esc(ENTRY_KIND[r.kind] || r.kind || '投稿')}${r.era ? ` · ${esc(r.era)} 届` : ''} ·
+                  ${esc(S.fmt(r.deleted_at || r.created_at))} 删除
+                  ${isAdmin && !mine && r.author_name ? ` · 作者 ${esc(r.author_name)}` : ''}
+                </span>
+                <p class="sc-item-title">
+                  ${esc(r.title || '无标题')}
+                  <span class="sc-badge is-no">已删除</span>
+                </p>
+                <p class="sc-item-body">${byAdmin
+                  ? '这条是管理员删掉的。恢复后会先回到待审核，重新过一遍。'
+                  : '你删掉的那条。恢复后回到原来的位置，不用再等审核。'}</p>
+                <div class="sc-item-acts">
+                  <button class="btn-line" type="button" data-restore="${r.id}">恢复这条</button>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
+  async function restoreEntry(id, btn) {
+    const db = (typeof cloud !== 'undefined' && cloud) ? cloud : null;
+    if (!db) { S.toast('云服务没加载好，刷新再试', true); return false; }
+    const old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '恢复中…';
+    try {
+      const { data, error } = await db.database.rpc('club_entry_restore', { p_id: Number(id) });
+      if (error) throw error;
+      const back = data && data.status;
+      S.toast(back === 'pending' ? '已恢复，等站长看过就会重新上线' : '已经放回原来的位置了');
+      return true;
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = old;
+      S.toast(`恢复失败：${(e && (e.message || e.code)) || '稍后再试'}`, true);
+      return false;
+    }
+  }
+
   async function renderRequests() {
     host.innerHTML = '<div class="sc-state">读取中…</div>';
     const role = await roleInfo();
     let list = [];
-    try { list = await loadTakedowns(role.owner); }
-    catch (e) {
+    let deleted = [];
+    try {
+      list = await loadTakedowns(role.owner);
+    } catch (e) {
       host.innerHTML = `<div class="sc-state">读取失败：${esc((e && (e.message || e.code)) || '稍后再试')}</div>`;
       return;
     }
+    try { deleted = await loadDeleted(role.admin); }
+    catch (e) { deleted = []; }
 
-    if (!list.length) {
+    if (!list.length && !deleted.length) {
       host.innerHTML = empty('还没有提过申请。<br />图片菜单里的「侵权申请删除」、自己投稿卡片上的「申请删除」，都会记到这里。');
       return;
     }
@@ -283,10 +369,14 @@
 
     host.innerHTML = `
       ${role.owner ? `
-      <div class="sc-admin-bar">
-        <p><b>你是站长。</b>这里是全站所有删除 / 侵权申请的进度；待处理的可以直接在下面处理，也可以去
-          <a href="admin.html">后台</a> 批量看。</p>
+      <div class="sc-admin-bar${pending ? ' is-alert' : ''}">
+        <p><b>你是站长。</b>${pending
+          ? `现在有 <b class="sc-alert-num">${pending}</b> 条删除 / 侵权申请等你处理，下面就可以直接通过或驳回。`
+          : '这里是全站所有删除 / 侵权申请的进度，暂时没有待处理的。'}
+          也可以去 <a href="admin.html">后台</a> 批量看。</p>
       </div>` : ''}
+      ${deletedMarkup(deleted, role.admin)}
+      ${list.length ? `
       <div class="sc-tabs">
         <span class="sc-tab is-on">共 ${list.length} 条</span>
         ${pending ? `<span class="sc-tab">待处理 ${pending}</span>` : ''}
@@ -319,25 +409,40 @@
             </div>
           </div>`;
         }).join('')}
-      </div>
+      </div>` : ''}
       <div style="height:14px"></div>
-      <div class="sc-state">${role.owner
-        ? '通过后内容会立刻从站内下线，网格和计数会一起变；驳回会写进申请人的「申请进度」。'
-        : '所有删除都要站长看过才会执行，其他管理员没有这个权限。等待时间一般不会太久。'}</div>`;
+      <div class="sc-state">${list.length
+        ? (role.owner
+          ? '通过后内容会立刻从站内下线，网格和计数会一起变；驳回会写进申请人的「申请进度」。'
+          : '所有删除都要站长看过才会执行，其他管理员没有这个权限。等待时间一般不会太久。')
+        : '现在没有正在处理的申请。删掉的投稿会先待在回收站里，随时都能恢复。'}</div>`;
 
-    if (role.owner) {
-      host.addEventListener('click', async (ev) => {
-        const yes = ev.target.closest('[data-td-yes]');
-        const no = ev.target.closest('[data-td-no]');
+    wireRequests();
+  }
+
+  /* 站长处理申请 / 任何人恢复自己删掉的东西，都走这一套委托，
+     免得每渲染一次就往 host 上叠一个监听 */
+  let reqWired = false;
+  function wireRequests() {
+    if (reqWired) return;
+    reqWired = true;
+    host.addEventListener('click', async (ev) => {
+      const yes = ev.target.closest('[data-td-yes]');
+      const no = ev.target.closest('[data-td-no]');
+      if (yes || no) {
         const btn = yes || no;
-        if (!btn) return;
-        const id = yes ? yes.dataset.tdYes : no.dataset.tdNo;
         btn.disabled = true;
-        const ok = await reviewTakedown(id, Boolean(yes));
+        const ok = await reviewTakedown(yes ? yes.dataset.tdYes : no.dataset.tdNo, Boolean(yes));
         if (ok) renderRequests();
         else btn.disabled = false;
-      });
-    }
+        return;
+      }
+      const undo = ev.target.closest('[data-restore]');
+      if (undo) {
+        const ok = await restoreEntry(undo.dataset.restore, undo);
+        if (ok) renderRequests();
+      }
+    });
   }
 
   /* ---------------- 启动 ---------------- */

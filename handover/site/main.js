@@ -1870,6 +1870,7 @@ const Admin = (function () {
     /* 后台账号信息只有主号能看，其他管理员只给审核 */
     if (adminBtn) adminBtn.classList.toggle('is-hidden', !isOwner);
     if (isAdmin) refreshBadge();
+    paintTakedownBadge();
     return isAdmin;
   }
 
@@ -1888,6 +1889,23 @@ const Admin = (function () {
     if (countEl) {
       countEl.textContent = String(n);
       countEl.classList.toggle('is-hidden', n === 0);
+    }
+  }
+
+  /* 站长专用：有人提交删除 / 侵权申请，侧栏「申请进度」上挂个数字。
+     只有站长（owner）能看全站申请，普通管理员这里保持安静。 */
+  async function paintTakedownBadge() {
+    const el = $('#snavRequestCount');
+    if (!el) return;
+    if (!isOwner || !cloud) { el.classList.add('is-hidden'); return; }
+    try {
+      const r = await cloud.database.rpc('club_takedowns_admin', { p_status: 'pending' });
+      const items = (r && r.data && r.data.items) || [];
+      const n = items.length;
+      el.textContent = n > 99 ? '99+' : String(n);
+      el.classList.toggle('is-hidden', n === 0);
+    } catch (e) {
+      el.classList.add('is-hidden');
     }
   }
 
@@ -2134,6 +2152,8 @@ const Admin = (function () {
     isOwner = false;
     if (reviewBtn) reviewBtn.classList.add('is-hidden');
     if (adminBtn) adminBtn.classList.add('is-hidden');
+    const reqCount = $('#snavRequestCount');
+    if (reqCount) reqCount.classList.add('is-hidden');
     close();
   }
 

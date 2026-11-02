@@ -59,6 +59,15 @@
       '<br /><a href="travel.html">← 返回游记列表</a></p>';
   }
 
+  /* 删掉的东西在回收站里，别让老链接直接读不到、也不知道去哪找 */
+  function paintDeleted() {
+    if (titleEl) titleEl.textContent = '这篇已经删掉了';
+    if (metaEl) metaEl.textContent = '';
+    host.innerHTML = '<div class="sc-lock"><span class="label">已删除</span>' +
+      '<h2>它现在在回收站里</h2><p>删掉的东西不会立刻没掉。去「申请进度」点一下「恢复这条」，就能放回原来的位置。</p>' +
+      '<a class="btn-solid" href="requests.html">去申请进度恢复 →</a></div>';
+  }
+
   /* ---------- 删帖：发布人删自己的，站长删任何一条 ---------- */
   /* 站长身份是登录后异步校验出来的，可能比正文晚一步到 */
   function isBoss() {
@@ -214,6 +223,7 @@
       .then(function (res) {
         const e = res && res.data && res.data[0];
         if (!e) { paintEmpty(); return; }
+        if (e.status === 'deleted') { paintDeleted(); return; }
         const me = (typeof state !== 'undefined' && state && state.user) ? state.user.id : '';
         const imgs = e.images || [];
         render({
