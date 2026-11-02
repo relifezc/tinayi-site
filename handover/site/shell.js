@@ -23,14 +23,14 @@
      --------------------------------------------------------- */
   const NAV = [
     { n: '00', label: '首页', href: 'index.html', panel: 'top' },
-    { n: '01', label: '合照', href: 'index.html#group', panel: 'group' },
-    { n: '02', label: '个人照片', href: 'index.html#silly', panel: 'silly' },
-    { n: '03', label: '官方网站', href: 'index.html#years', panel: 'years' },
-    /* 04 原「社团视觉」+ 原「设计形象」已合并成一屏，05 这个位置不再单独占一项 */
-    { n: '04', label: '社团视觉', href: 'index.html#visual', panel: 'visual' },
-    { n: '05', label: '历史文档', href: 'index.html#docs', panel: 'docs' },
-    { n: '06', label: '讨论版', href: 'discuss.html', panel: null },
-    { n: '07', label: '旅行游记', href: 'travel.html', panel: null }
+    /* 01 是「合照 + 个人照片」两列并排的一屏，原来分开的 01 / 02 已经合了 */
+    { n: '01', label: '合照 · 个人照片', href: 'index.html#group', panel: 'group' },
+    { n: '02', label: '官方网站', href: 'index.html#years', panel: 'years' },
+    /* 原「社团视觉」+ 原「设计形象」也合成了一屏 */
+    { n: '03', label: '社团视觉', href: 'index.html#visual', panel: 'visual' },
+    { n: '04', label: '历史文档', href: 'index.html#docs', panel: 'docs' },
+    { n: '05', label: '讨论版', href: 'discuss.html', panel: null },
+    { n: '06', label: '旅行游记', href: 'travel.html', panel: null }
   ];
 
   /* 「我的」那一组：消息 / 好友 / 收藏 / 申请进度 */

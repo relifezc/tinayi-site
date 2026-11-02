@@ -1483,6 +1483,30 @@ body.snav-rail .snav-music .bgm-nav-state { display: none; }
   .vnote-grid { grid-template-columns: 1fr; gap: 0; }
 }
 
+/* 01 合并屏：底图上是整幅人物插画，白纱加厚一档，两列小标题和底下那行登录提示才读得清 */
+/* 登录提示压在亮底图上，颜色加深一档 */
+#group .panel-note { color: var(--ink-2); }
+
+#group .panel-veil {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.76) 45%, rgba(252, 250, 246, 0.92) 100%);
+}
+
+/* 01 合并屏：左「社团合照」右「个人照片」，两列各自的届列表自己滚 */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(18px, 3vw, 40px);
+}
+.duo-col { min-width: 0; }
+.duo .era-index { max-height: min(58vh, 500px); }
+
+@media (max-width: 820px) {
+  .duo { grid-template-columns: 1fr; gap: 20px 0; }
+  /* 手机上整页是连续滚动，届列表就别再套一层内部滚动 */
+  .duo .era-index { max-height: none; overflow: visible; padding-right: 0; }
+}
+
 /* 合并后的小节标题（海报 / 形象 / 投稿），细线拉满整行 */
 .vsub {
   display: flex;
