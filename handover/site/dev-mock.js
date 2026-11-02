@@ -14,6 +14,8 @@
   if (params.get('mock') !== '1') return;
 
   const anon = params.get('anon') === '1';
+  /* ?mock=1&boss=1 假装自己是站长，用来试「删除这篇（站长）」 */
+  const boss = params.get('boss') === '1';
   const now = () => new Date().toISOString();
 
   const uid = 'mock-user-0001';
@@ -43,7 +45,12 @@
       { id: 1, post_id: 1, owner_id: 'other-2', author_name: '老K', body: '大翅膀是我的，下周来拿。', created_at: '2026-10-30T09:00:00Z' },
       { id: 2, post_id: 1, owner_id: 'other-3', author_name: '小满', body: '纸牌屋先放你那儿，别扔。', created_at: '2026-10-30T09:20:00Z' }
     ],
-    club_presence: []
+    club_presence: [],
+    /* 投稿库：一条自己发的、一条别人发的，用来试「删除这篇」 */
+    club_entries: [
+      { id: 9001, kind: 'travel', era: '', title: 'mock 游记 · 我自己发的', body: '这是本地预览用的假游记，用来试删帖按钮。\n\n第二段。', images: [], owner_id: uid, author_name: '阿澈', status: 'approved', created_at: '2026-10-30T10:00:00Z' },
+      { id: 9002, kind: 'travel', era: '', title: 'mock 游记 · 别人发的', body: '这条是别人的，用来试站长按钮。', images: [], owner_id: 'other-1', author_name: '小满', status: 'approved', created_at: '2026-10-30T11:00:00Z' }
+    ]
   };
 
   let seq = 1000;
@@ -119,6 +126,23 @@
     database: {
       from: makeQuery,
       rpc(name, args) {
+        if (name === 'claim_admin') {
+          return Promise.resolve(ok({ isAdmin: boss, isOwner: boss }));
+        }
+        if (name === 'club_entry_delete') {
+          const id = args && Number(args.p_id);
+          const hit = (db.club_entries || []).find((r) => Number(r.id) === id);
+          window.__mockDelete = window.__mockDelete || [];
+          if (!hit) return Promise.resolve(fail('这条内容已经不在了，刷新看看', '22023'));
+          if (hit.owner_id !== uid && !boss) {
+            window.__mockDelete.push({ id: id, ok: false });
+            return Promise.resolve(fail('只能删自己发的', '42501'));
+          }
+          db.club_entries = db.club_entries.filter((r) => Number(r.id) !== id);
+          window.__mockDelete.push({ id: id, ok: true, by: hit.owner_id === uid ? 'author' : 'admin' });
+          console.info('[dev-mock] club_entry_delete ok id=' + id + ' by=' + (hit.owner_id === uid ? 'author' : 'admin'));
+          return Promise.resolve(ok({ ok: true, id: id }));
+        }
         if (name === 'club_stats') {
           return Promise.resolve(ok({
             registered: 14,

@@ -2301,7 +2301,7 @@ body.snav-rail .snav-sep { display: none; }
   color: #b23a3a;
   font-family: inherit;
   font-size: 13px;
-  line-height: 1;
+  line-height: 1.5;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
