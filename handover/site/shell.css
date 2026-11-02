@@ -2149,6 +2149,98 @@ body.snav-rail .snav-sep { display: none; }
   .tp-article { border-radius: 16px; padding: 22px 18px 26px; }
 }
 
+/* 游记详情 · 评论区：正文卡下面接一张同风格的白卡 */
+.tp-comments {
+  max-width: 720px;
+  margin: 20px auto 0;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  padding: clamp(20px, 3.4vw, 38px) clamp(20px, 4vw, 52px);
+  box-shadow: 0 18px 50px rgba(23, 22, 19, 0.07);
+  backdrop-filter: blur(2px);
+}
+.tpc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.tpc-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.tpc-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: var(--paper-2);
+  border: 1px solid var(--line-soft);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.tpc-tip { margin: 0; font-size: 12px; color: var(--muted); }
+.tpc-list { margin: 4px 0 0; padding-left: 0; border-left: 0; }
+.tpc-item { position: relative; padding: 16px 0; }
+.tpc-item + .tpc-item { border-top: 1px solid var(--line-soft); }
+.tpc-item .reply-author { margin-bottom: 8px; }
+.tpc-role {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+.tpc-del {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease), color 0.2s var(--ease);
+}
+.tpc-item:hover .tpc-del,
+.tpc-del:focus-visible { opacity: 1; }
+.tpc-del:hover { color: var(--danger); }
+.tpc-empty { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+.tpc-form {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.tpc-form textarea { min-height: 76px; }
+@media (hover: none) {
+  .tpc-del { opacity: 1; }
+}
+@media (max-width: 620px) {
+  .tp-comments { border-radius: 16px; margin-top: 14px; padding: 20px 18px 24px; }
+  .tpc-form { flex-direction: column; }
+  .tpc-form .btn { width: 100%; }
+}
+
 /* ── 03 官方网站：背景换成白底社旗后，cover 会把旗面裁掉大半，
    加上一层白纱几乎看不见。这里改为完整显示整面旗，遮罩也调薄一点。 ── */
 #years .panel-bg {

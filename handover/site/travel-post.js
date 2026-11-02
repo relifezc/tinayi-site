@@ -98,6 +98,11 @@
         '<a class="btn-back" href="travel.html"><i>←</i> 返回游记列表</a></div>';
 
     promoteHeadings(host);
+
+    /* 正文真正画出来了，才让下方的评论区接上 */
+    try {
+      document.dispatchEvent(new CustomEvent('club:post-rendered'));
+    } catch (e) { /* 老浏览器忽略 */ }
   }
 
   const key = id();
