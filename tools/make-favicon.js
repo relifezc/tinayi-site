@@ -8,7 +8,7 @@ const SITE = path.join(__dirname, '..', 'handover', 'site');
 /* 墨色底 + 五瓣樱花：在浅色标签栏里最跳，16px 也认得出 */
 const PETAL = 'M0 0C-6-5-8-12-4.6-17.2C-3.4-19-1.4-19.6 0-18.2C1.4-19.6 3.4-19 4.6-17.2C8-12 6-5 0 0Z';
 const petals = [0, 1, 2, 3, 4].map((i) =>
-  `<path d="${PETAL}" transform="rotate(${i * 72 - 90})" fill="url(#g)"/>`).join('');
+  `<path d="${PETAL}" transform="rotate(${i * 72 - 90})" fill="url(#g)" stroke="#C9718F" stroke-width="1" stroke-linejoin="round"/>`).join('');
 
 /* round=1：给浏览器标签和书签用的圆角方；round=0：iOS 自己会切圆角，铺满即可 */
 function svg({ size = 64, round = 1, scale = 1.26, pad = 0 } = {}) {
@@ -18,14 +18,15 @@ function svg({ size = 64, round = 1, scale = 1.26, pad = 0 } = {}) {
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#FFF2F6"/><stop offset="1" stop-color="#EFA6BF"/>
 </linearGradient></defs>
-<rect width="64" height="64" rx="${r}" fill="#1B1A17"/>
+<rect width="64" height="64" rx="${r}" fill="#FFFFFF"/>
+<rect x="0.7" y="0.7" width="62.6" height="62.6" rx="${r ? r - 0.4 : 0}" fill="none" stroke="#EADCE1" stroke-width="1.4"/>
 <g transform="translate(32 33) scale(${inner})">
 ${petals}
-<g fill="#1B1A17" opacity="0.42">
+<g fill="#B8758F">
 <circle cx="0" cy="-4.2" r="1.4"/><circle cx="4" cy="-1.3" r="1.4"/><circle cx="2.5" cy="3.4" r="1.4"/>
 <circle cx="-2.5" cy="3.4" r="1.4"/><circle cx="-4" cy="-1.3" r="1.4"/>
 </g>
-<circle cx="0" cy="0" r="2.3" fill="#1B1A17" opacity="0.45"/>
+<circle cx="0" cy="0" r="2.3" fill="#FBE3EB" stroke="#C9718F" stroke-width="0.9"/>
 </g>
 </svg>`;
 }
