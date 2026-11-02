@@ -1893,7 +1893,7 @@ const Admin = (function () {
 
   const KIND_LABEL = {
     era: '合照', silly: '个人照片', docs: '历史文档',
-    visual: '社团视觉', identity: '设计形象', travel: '旅行游记', board: '留言'
+    visual: '社团视觉 · 海报', identity: '社团视觉 · 形象', travel: '旅行游记', board: '留言'
   };
   function kindName(k, era) {
     const base = KIND_LABEL[k] || k || '未知版块';
@@ -2159,12 +2159,16 @@ const Admin = (function () {
     startX = e.clientX;
     startLeft = strip.scrollLeft;
     strip.classList.add('is-dragging');
-    strip.setPointerCapture && strip.setPointerCapture(e.pointerId);
   });
   strip.addEventListener('pointermove', (e) => {
     if (!down) return;
     const dx = e.clientX - startX;
-    if (Math.abs(dx) > 4) moved = true;
+    if (Math.abs(dx) > 4) {
+      /* 真的拖起来了才抓指针：一开始就抓的话，click 会被重定向到条带本身，
+         海报就再也点不开大图了（点击等于“拖了 0 像素”）。 */
+      if (!moved) strip.setPointerCapture && strip.setPointerCapture(e.pointerId);
+      moved = true;
+    }
     strip.scrollLeft = startLeft - dx;
   });
   const stop = () => { down = false; strip.classList.remove('is-dragging'); };
@@ -2284,73 +2288,6 @@ const Admin = (function () {
 })();
 
 /* =========================================================
-   11. 留言
-   ========================================================= */
-(function guestbook() {
-  const form = $('#noteForm');
-  if (!form) return;
-  const btn = $('#noteBtn');
-  const status = $('#noteStatus');
-  const fields = {
-    name: form.elements.name,
-    contact: form.elements.contact,
-    message: form.elements.message
-  };
-
-  function setStatus(text, type) {
-    status.textContent = text;
-    status.className = 'form-status' + (type ? ` is-${type}` : '');
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (btn.disabled) return;
-
-    const name = state.profile.nickname || fields.name.value.trim();
-    const message = fields.message.value.trim();
-    Object.values(fields).forEach((f) => f.closest('.field').classList.remove('has-error'));
-
-    if (!name) {
-      fields.name.closest('.field').classList.add('has-error');
-      setStatus('写个名字吧。', 'err');
-      fields.name.focus();
-      return;
-    }
-    if (!message) {
-      fields.message.closest('.field').classList.add('has-error');
-      setStatus('留言还是空的。', 'err');
-      fields.message.focus();
-      return;
-    }
-    if (!cloud) { setStatus('云服务没有加载成功，请检查网络后刷新页面。', 'err'); return; }
-
-    btn.disabled = true;
-    btn.classList.add('is-loading');
-    btn.querySelector('.btn-text').textContent = '提交中';
-    setStatus('');
-
-    const { error } = await cloud.database.from('contact_messages').insert({
-      owner_id: (state.user && state.user.id) || null,
-      name: name.slice(0, 40),
-      contact: fields.contact.value.trim().slice(0, 80) || null,
-      message: message.slice(0, 1200)
-    });
-
-    btn.disabled = false;
-    btn.classList.remove('is-loading');
-    btn.querySelector('.btn-text').textContent = '提交留言';
-
-    if (error) {
-      console.warn('留言提交失败', error.code);
-      setStatus('提交失败，请稍后再试。', 'err');
-      return;
-    }
-    form.reset();
-    setStatus('收到了，谢谢。', 'ok');
-  });
-})();
-
-/* =========================================================
    11. 投稿条目（club_entries）—— 标题 + 文字 + 图片，全部要审核
    ========================================================= */
 function publicUrl(path) {
@@ -2387,7 +2324,7 @@ function dateText(ts) {
 const Entries = (function () {
   const KIND_LABEL = {
     era: '合照', silly: '个人照片', docs: '历史文档',
-    visual: '社团视觉', identity: '设计形象', travel: '旅行游记', board: '留言'
+    visual: '社团视觉 · 海报', identity: '社团视觉 · 形象', travel: '旅行游记', board: '留言'
   };
   const MAX = 9;
 

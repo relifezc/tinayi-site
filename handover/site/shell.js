@@ -26,10 +26,9 @@
     { n: '01', label: '合照', href: 'index.html#group', panel: 'group' },
     { n: '02', label: '个人照片', href: 'index.html#silly', panel: 'silly' },
     { n: '03', label: '官方网站', href: 'index.html#years', panel: 'years' },
+    /* 04 原「社团视觉」+ 原「设计形象」已合并成一屏，05 这个位置不再单独占一项 */
     { n: '04', label: '社团视觉', href: 'index.html#visual', panel: 'visual' },
-    { n: '05', label: '设计形象', href: 'index.html#identity', panel: 'identity' },
     { n: '06', label: '历史文档', href: 'index.html#docs', panel: 'docs' },
-    { n: '07', label: '留言', href: 'index.html#board', panel: 'board' },
     { n: '08', label: '讨论版', href: 'discuss.html', panel: null },
     { n: '09', label: '旅行游记', href: 'travel.html', panel: null }
   ];
@@ -340,8 +339,8 @@
   <div class="modal-backdrop" data-close-suggest></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="suggestTitle">
     <button class="modal-close" type="button" data-close-suggest aria-label="关闭">✕</button>
-    <h2 class="modal-title" id="suggestTitle">提个建议</h2>
-    <p class="modal-sub">内容补充、错字、想加的东西，都可以写在这里，会直接发给站长。</p>
+    <h2 class="modal-title" id="suggestTitle">有话想说</h2>
+    <p class="modal-sub">回忆、当年的细节、内容补充、错字，都可以写在这里。直接发给站长，不会公开显示。</p>
     <form id="suggestForm" novalidate>
       <div class="field">
         <label for="g-subject">关于</label>
@@ -356,8 +355,8 @@
         <input id="g-contact" name="contact" type="text" maxlength="80" placeholder="微信 / QQ / 邮箱" />
       </div>
       <div class="field">
-        <label for="g-message">建议内容</label>
-        <textarea id="g-message" name="message" rows="4" maxlength="1000" placeholder="写清楚一点，方便照着改" required></textarea>
+        <label for="g-message">想说的话</label>
+        <textarea id="g-message" name="message" rows="4" maxlength="1000" placeholder="哪一年的事你记得最清楚？也可以写哪里想改" required></textarea>
       </div>
       <p class="modal-status" id="suggestStatus"></p>
       <button class="btn btn-full" type="submit" id="suggestSubmit">

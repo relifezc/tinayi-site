@@ -1419,37 +1419,89 @@ body.snav-rail .snav-music .bgm-nav-state { display: none; }
 /* 横条要盖在背景层之上 */
 .panel > .strip { position: relative; z-index: 2; }
 
-/* 05 面板：整页模式下把形象图压成一条横排，别顶出一屏 */
-#identity .id-feature { margin-bottom: 18px; grid-template-columns: 0.72fr 1.28fr; }
-#identity .id-hero { padding: 12px; }
-#identity .id-hero img { max-height: 196px; object-fit: contain; }
-#identity .id-copy h3 { margin-bottom: 10px; }
-#identity .id-copy p { margin-bottom: 10px; line-height: 1.85; font-size: 13.5px; }
-#identity .id-facts li { padding: 6px 0; font-size: 12.5px; }
-#identity .id-grid {
+/* 04 面板（原 05 设计形象已并入）：整页模式下把形象图压成一条横排，别顶出一屏 */
+#visual .id-feature { margin-bottom: 18px; grid-template-columns: 0.72fr 1.28fr; }
+#visual .id-hero { padding: 12px; }
+#visual .id-hero img { max-height: 196px; object-fit: contain; }
+#visual .id-copy h3 { margin-bottom: 10px; }
+#visual .id-copy p { margin-bottom: 10px; line-height: 1.85; font-size: 13.5px; }
+#visual .id-facts li { padding: 6px 0; font-size: 12.5px; }
+#visual .id-grid {
   display: flex;
   gap: 12px;
   overflow-x: auto;
   padding: 2px 2px 10px;
   scrollbar-width: thin;
 }
-#identity .id-card { flex: 0 0 auto; width: 172px; padding: 10px; }
-#identity .id-card img { width: 100%; height: 152px; aspect-ratio: auto; object-fit: cover; }
-#identity .id-card figcaption { font-size: 11px; }
-#identity .block-notes { margin-top: 6px; }
-#identity .entry-empty { margin-top: 10px; padding: 16px; }
+#visual .id-card { flex: 0 0 auto; width: 172px; padding: 10px; }
+#visual .id-card img { width: 100%; height: 152px; aspect-ratio: auto; object-fit: cover; }
+#visual .id-card figcaption { font-size: 11px; }
+#visual .block-notes { margin-top: 6px; }
+#visual .entry-empty { margin-top: 10px; padding: 16px; }
 
 @media (max-width: 820px) {
-  #identity .id-feature { grid-template-columns: 1fr; }
-  #identity .id-hero img { max-height: 150px; }
-  #identity .id-card { width: 132px; }
-  #identity .id-card img { height: 118px; }
+  #visual .id-feature { grid-template-columns: 1fr; }
+  #visual .id-hero img { max-height: 150px; }
+  #visual .id-card { width: 132px; }
+  #visual .id-card img { height: 118px; }
 }
 
-/* 兜底：内容可能超一屏的面板，允许内部滚动，不至于被裁掉 */
-#visual, #identity { overflow-y: auto; overflow-x: hidden; }
-#visual::-webkit-scrollbar, #identity::-webkit-scrollbar { width: 0; }
-#identity { padding-top: clamp(44px, 5.5vh, 72px); padding-bottom: clamp(26px, 3.6vh, 52px); }
+/* 兜底：内容可能超一屏的面板，允许内部滚动，不至于被裁掉。
+   合并后 04 装了海报条 + 形象图鉴，大概率超过一屏，所以从上往下排（flex-start），
+   否则 justify-content:center 会把顶部的标题顶出可视区。 */
+#visual {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  justify-content: flex-start;
+  padding-top: clamp(44px, 5.5vh, 72px);
+  padding-bottom: clamp(20px, 3vh, 40px);
+}
+#visual::-webkit-scrollbar { width: 0; }
+
+/* 这一屏自己会滚动，底图和白纱画在 section 上（不随内容走），
+   否则 absolute 的 .panel-bg 只会铺满首屏高度，滚下去就露出白底。 */
+#visual {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.84) 46%, rgba(252, 250, 246, 0.94) 100%),
+    url('assets/bg/bg04.jpg') center center / cover no-repeat,
+    #fff;
+}
+/* 合并后海报和形象都在这一屏，海报条压低一点，省出空间给下面的形象图鉴 */
+#visual .strip figure { height: clamp(150px, 15vw, 208px); }
+
+/* 两块投稿区并排，空着的时候也不会各占一大条 */
+.vnote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+  margin-top: 2px;
+}
+@media (max-width: 820px) {
+  .vnote-grid { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* 合并后的小节标题（海报 / 形象 / 投稿），细线拉满整行 */
+.vsub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.vsub::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
 
 /* 手机上页码点会压住正文，直接收起来 */
 @media (max-width: 820px) {
@@ -1517,7 +1569,13 @@ body[data-sakura] .page-desc { color: var(--ink-2); }
     justify-content: center;
   }
   .panel-head { margin-bottom: 16px; }
-  #visual, #identity { overflow: visible; padding-top: 68px; padding-bottom: 84px; }
+  #visual {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding-top: 68px;
+    padding-bottom: 84px;
+  }
 }
 
 /* 09 手机端：照片按宽度铺满、完整显示；三行小结改成竖排，避免出现空格子 */

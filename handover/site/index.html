@@ -7,7 +7,7 @@
 <meta name="description" content="部活の記憶 —— 天翼动漫社 2019 年以来的复盘：合照、现场、海报、设计形象、当年的文档，还有后来的旅行。" />
 <link rel="stylesheet" href="styles.css?v=13" />
 <link rel="stylesheet" href="member.css?v=14" />
-<link rel="stylesheet" href="shell.css?v=26" />
+<link rel="stylesheet" href="shell.css?v=27" />
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-active="00">
@@ -119,45 +119,28 @@
     <span class="panel-num">03 / 09</span>
   </section>
 
-  <!-- 04 社团视觉 -->
+  <!-- 04 社团视觉（原 04 海报 + 原 05 设计形象，已合并） -->
   <section class="panel panel--wide" id="visual" data-n="04" data-name="社团视觉">
-    <div class="panel-bg" style="background-image:url('assets/bg/bg04.jpg')"></div>
-    <div class="panel-veil"></div>
-
+    <!-- 底图和白纱画在 #visual 自己的 background 上（见 shell.css），滚动时不会跑掉 -->
     <div class="panel-inner">
       <div class="panel-head reveal">
         <div class="label-row"><span class="label">04 — 社团视觉</span>
           <span class="sec-actions">
-            <button class="sec-edit" type="button" data-contrib="visual">＋ 投稿</button>
-            <button class="sec-edit" type="button" data-edit="suggest" data-subject="社团视觉（海报）">提建议</button>
+            <button class="sec-edit" type="button" data-contrib="visual">＋ 海报</button>
+            <button class="sec-edit" type="button" data-contrib="identity">＋ 形象</button>
+            <button class="sec-edit" type="button" data-edit="suggest" data-subject="社团视觉">提建议</button>
           </span>
         </div>
-        <h2>我们做过的海报</h2>
-        <p class="head-note">横着拖能看更多。点开可以放大。</p>
+        <h2>海报与形象，社团长这样</h2>
+        <p class="head-note">上半是历年海报，横着拖能看更多；下半是从一代到四代的形象稿，还有社旗、社标和立绘。点开都能放大。</p>
       </div>
+      <h3 class="vsub">海报 · 历年物料</h3>
     </div>
-    <div class="strip" id="artStrip"></div>
-    <div class="panel-inner"><div class="block-notes" data-entries="visual"></div></div>
-    <span class="panel-num">04 / 09</span>
-    <img class="stk stk-b" src="assets/deco/d3.png" alt="" />
-  </section>
 
-  <!-- 05 设计形象 -->
-  <section class="panel panel--wide" id="identity" data-n="05" data-name="设计形象">
-    <div class="panel-bg" style="background-image:url('assets/bg/bg05.jpg')"></div>
-    <div class="panel-veil"></div>
+    <div class="strip" id="artStrip"></div>
 
     <div class="panel-inner">
-      <div class="panel-head reveal">
-        <div class="label-row"><span class="label">05 — 设计形象</span>
-          <span class="sec-actions">
-            <button class="sec-edit" type="button" data-contrib="identity">＋ 投稿</button>
-            <button class="sec-edit" type="button" data-edit="suggest" data-subject="设计形象">提建议</button>
-          </span>
-        </div>
-        <h2>社团长什么样</h2>
-        <p class="head-note">从一代到四代，看板形象的每一版稿子都在这里。点开可以放大。</p>
-      </div>
+      <h3 class="vsub">形象 · 一代到四代</h3>
 
       <div class="id-feature">
         <figure class="id-hero" data-full="assets/identity/angel.jpg" data-key="id-angel"
@@ -201,7 +184,6 @@
           <img src="assets/identity/gen4.jpg" alt="四代形象 · 水手服" loading="lazy" />
           <figcaption><b>四代</b><span>水手服 · 单眼</span></figcaption>
         </figure>
-      
         <figure class="id-card is-dark reveal" data-full="assets/identity/char-full.jpg" data-key="id-full"
                 tabindex="0" role="button" aria-label="放大查看 2020 年立绘">
           <img src="assets/identity/char-full.jpg" alt="2020 年全身立绘" loading="lazy" />
@@ -239,10 +221,19 @@
         </figure>
       </div>
 
-      
-      <div class="block-notes" data-entries="identity"></div>
+      <div class="vnote-grid">
+        <div>
+          <h3 class="vsub">海报投稿</h3>
+          <div class="block-notes" data-entries="visual"></div>
+        </div>
+        <div>
+          <h3 class="vsub">形象投稿</h3>
+          <div class="block-notes" data-entries="identity"></div>
+        </div>
+      </div>
     </div>
-    <span class="panel-num">05 / 09</span>
+    <span class="panel-num">04 / 09</span>
+    <img class="stk stk-b" src="assets/deco/d3.png" alt="" />
   </section>
 
   <!-- 06 历史文档 -->
@@ -269,52 +260,6 @@
     </div>
     <span class="panel-num">06 / 09</span>
     <img class="stk stk-d" src="assets/deco/d4.jpg" alt="" />
-  </section>
-
-  <!-- 07 留言 -->
-  <section class="panel panel--wide" id="board" data-n="07" data-name="留言">
-    <div class="panel-bg" style="background-image:url('assets/bg/bg07.jpg')"></div>
-    <div class="panel-veil"></div>
-
-    <div class="panel-inner">
-      <div class="board-grid">
-        <div class="board-left reveal">
-          <div class="label-row"><span class="label">07 — 留言</span>
-            <button class="sec-edit" type="button" data-edit="suggest" data-subject="留言板">提建议</button>
-          </div>
-          <h2>说点什么，<br />留给下次翻。</h2>
-          <p class="board-note">
-            留言只有社团这边能看到，不会公开显示。<br />
-            想被引用进复盘的话，记得写名字。
-          </p>
-        </div>
-
-        <div class="board-right reveal">
-          <form class="form" id="noteForm" novalidate>
-            <div class="field">
-              <label for="n-name">你是谁</label>
-              <input id="n-name" name="name" type="text" maxlength="40" placeholder="名字 / 群昵称" required />
-            </div>
-            <div class="field">
-              <label for="n-contact">联系方式 <span class="opt">（选填）</span></label>
-              <input id="n-contact" name="contact" type="text" maxlength="80" placeholder="微信 / QQ / 手机号" />
-            </div>
-            <div class="field">
-              <label for="n-message">想说的话</label>
-              <textarea id="n-message" name="message" rows="4" maxlength="1200" placeholder="哪一年的事你记得最清楚？" required></textarea>
-            </div>
-            <div class="form-foot">
-              <button type="submit" class="btn" id="noteBtn">
-                <span class="btn-text">提交留言</span>
-                <span class="btn-spinner" aria-hidden="true"></span>
-              </button>
-              <p class="form-status" id="noteStatus" role="status" aria-live="polite"></p>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-    <span class="panel-num">07 / 09</span>
   </section>
 
   <!-- 08 讨论版 -->
@@ -416,8 +361,8 @@
 <script src="era1819.js?v=3"></script>
 <script src="bili.js"></script>
 <script src="supabase-shim.js?v=15"></script>
-<script src="shell.js?v=19"></script>
-<script src="main.js?v=26"></script>
+<script src="shell.js?v=20"></script>
+<script src="main.js?v=27"></script>
 <script src="social.js?v=4"></script>
 <script src="member.js?v=13"></script>
 <script src="bgm.js?v=12"></script>
