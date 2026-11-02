@@ -28,9 +28,9 @@
     { n: '03', label: '官方网站', href: 'index.html#years', panel: 'years' },
     /* 04 原「社团视觉」+ 原「设计形象」已合并成一屏，05 这个位置不再单独占一项 */
     { n: '04', label: '社团视觉', href: 'index.html#visual', panel: 'visual' },
-    { n: '06', label: '历史文档', href: 'index.html#docs', panel: 'docs' },
-    { n: '08', label: '讨论版', href: 'discuss.html', panel: null },
-    { n: '09', label: '旅行游记', href: 'travel.html', panel: null }
+    { n: '05', label: '历史文档', href: 'index.html#docs', panel: 'docs' },
+    { n: '06', label: '讨论版', href: 'discuss.html', panel: null },
+    { n: '07', label: '旅行游记', href: 'travel.html', panel: null }
   ];
 
   /* 「我的」那一组：消息 / 好友 / 收藏 / 申请进度 */
