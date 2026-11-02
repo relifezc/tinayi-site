@@ -102,6 +102,8 @@
   font-size: 13.5px;
   letter-spacing: 0.02em;
 }
+/* 导航已经不显示序号了。收起成图标轨道时，用板块名的首字顶上，不然只剩一片空白 */
+.snav-link i.snav-ini { display: none; }
 .snav-link:hover {
   background: rgba(36, 57, 122, 0.06);
   color: var(--ink);
@@ -271,6 +273,14 @@ body.snav-rail .snav-foot .auth-user #signOutBtn,
 body.snav-rail .snav-foot .auth-user .avatar { display: none; }
 body.snav-rail .snav-link { justify-content: center; padding: 9px 0; }
 body.snav-rail .snav-link i { flex: 0 0 auto; font-size: 11px; }
+body.snav-rail .snav-link i.snav-ini {
+  display: block;
+  font-family: inherit;
+  font-size: 13.5px;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+body.snav-rail .snav-link.is-active i.snav-ini { color: #fff; }
 body.snav-rail .snav-btn { padding: 9px 0; font-size: 11px; }
 body.snav-rail .snav-foot .auth-user { justify-content: center; }
 
@@ -293,6 +303,14 @@ body.snav-rail.has-snav .bgm-btn { left: calc(var(--snav-rail) + 16px); }
   body.has-snav .snav-foot .auth-user .avatar { display: none; }
   body.has-snav .snav-link { justify-content: center; padding: 9px 0; }
   body.has-snav .snav-link i { flex: 0 0 auto; }
+  body.has-snav .snav-link i.snav-ini {
+    display: block;
+    font-family: inherit;
+    font-size: 13.5px;
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  body.has-snav .snav-link.is-active i.snav-ini { color: #fff; }
   body.has-snav .bgm-btn { left: calc(var(--snav-rail) + 16px); }
 }
 
@@ -309,6 +327,8 @@ body.snav-rail.has-snav .bgm-btn { left: calc(var(--snav-rail) + 16px); }
   body.snav-open .snav-scrim { opacity: 1; pointer-events: auto; }
   body.has-snav .snav-brand { justify-content: flex-start; padding: 0 6px 18px; }
   body.has-snav .snav-brand-txt { display: flex; }
+  /* 抽屉里是完整导航，首字不要重复挂在板块名前面 */
+  body.has-snav .snav-link i.snav-ini { display: none; }
   body.has-snav .snav-link { justify-content: flex-start; padding: 9px 10px; }
   body.has-snav .snav-link span,
   body.has-snav .snav-btn span:not(.badge-count),
@@ -496,7 +516,8 @@ body.deck-page { overflow: hidden; }
   text-transform: uppercase;
 }
 .hero-title2 {
-  margin: 0 0 16px;
+  /* 首屏那句话删掉之后，标题下面自己留出按钮要的间距 */
+  margin: 0 0 34px;
   font-size: clamp(44px, 8.4vw, 104px);
   font-weight: 500;
   line-height: 1.02;

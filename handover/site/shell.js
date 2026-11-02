@@ -60,7 +60,7 @@
         ${NAV.map((it) => `
           <a class="snav-link${it.n === active ? ' is-active' : ''}" href="${it.href}"
              ${it.panel ? `data-panel="${it.panel}"` : ''} data-n="${it.n}">
-            <i>${it.n}</i><span>${it.label}</span>
+            <i class="snav-ini">${it.label.slice(0, 1)}</i><span>${it.label}</span>
           </a>`).join('')}
         <span class="snav-sep">我的</span>
         ${NAV_MINE.map((it) => `
