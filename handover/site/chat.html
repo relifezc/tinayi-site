@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>私聊 · 部活の記憶</title>
+<meta name="description" content="天翼动漫社的私聊。" />
+<link rel="stylesheet" href="styles.css?v=13" />
+<link rel="stylesheet" href="member.css?v=14" />
+<link rel="stylesheet" href="shell.css?v=26" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-active="93" data-page="chat">
+
+<main class="page-body chat-page">
+  <div class="chat-card">
+    <div class="chat-head">
+      <a class="chat-back" href="friends.html" aria-label="返回好友列表">←</a>
+      <span class="chat-who" id="chWho">
+        <span class="fr-ava is-ph">…</span>
+        <b class="chat-name">正在打开…</b>
+      </span>
+      <span class="chat-hint">只有你们两个人看得到</span>
+    </div>
+
+    <div class="chat-body" id="chBody">
+      <p class="chat-state">读取中…</p>
+    </div>
+
+    <form class="chat-form" id="chForm" novalidate>
+      <textarea id="chInput" name="body" rows="1" maxlength="2000" placeholder="写点什么，回车发送…"></textarea>
+      <button class="chat-send" type="submit" id="chSend">发送</button>
+    </form>
+    <p class="chat-status" id="chStatus" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<script src="photos.js?v=14"></script>
+<script src="era21.js?v=12"></script>
+<script src="assets/supabase.js"></script>
+<script src="supabase-shim.js?v=15"></script>
+<script src="shell.js?v=19"></script>
+<script src="main.js?v=26"></script>
+<script src="member.js?v=13"></script>
+<script src="bgm.js?v=12"></script>
+<script src="social.js?v=4"></script>
+<script src="chat.js?v=1"></script>
+</body>
+</html>

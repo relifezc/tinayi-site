@@ -34,9 +34,10 @@
     { n: '09', label: '旅行游记', href: 'travel.html', panel: null }
   ];
 
-  /* 「我的」那一组：消息 / 收藏 / 申请进度 */
+  /* 「我的」那一组：消息 / 好友 / 收藏 / 申请进度 */
   const NAV_MINE = [
     { n: '90', icon: '✉', label: '消息', href: 'notices.html', badge: 'snavNoticeCount' },
+    { n: '93', icon: '☺', label: '好友', href: 'friends.html', badge: 'snavFriendCount' },
     { n: '91', icon: '★', label: '收藏', href: 'favorites.html' },
     { n: '92', icon: '⧗', label: '申请进度', href: 'requests.html' }
   ];

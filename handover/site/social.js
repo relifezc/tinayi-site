@@ -394,9 +394,12 @@
       ${prof.bio ? `<p class="sc-prof-bio">${esc(prof.bio)}</p>` : '<p class="sc-prof-bio is-empty">还没写自我介绍。</p>'}
       <p class="modal-status" data-sc-status role="status" aria-live="polite"></p>
       <div class="modal-foot sc-prof-foot">
-        ${self || rel === 'guest' || rel === 'friend' || rel === 'asked'
-          ? `<button class="btn-line" type="button" ${rel === 'none' ? '' : 'disabled'}>${relText}</button>`
-          : `<button class="btn-solid" type="button" data-add="${esc(ownerId)}">加好友</button>`}
+        ${rel === 'friend'
+          ? `<button class="btn-line" type="button" disabled>已经是好友</button>
+             <a class="sc-prof-chat" href="chat.html?u=${encodeURIComponent(ownerId)}">私聊 →</a>`
+          : self || rel === 'guest' || rel === 'asked'
+            ? `<button class="btn-line" type="button" ${rel === 'none' ? '' : 'disabled'}>${relText}</button>`
+            : `<button class="btn-solid" type="button" data-add="${esc(ownerId)}">加好友</button>`}
         ${rel === 'incoming' ? '<button class="btn-line" type="button" data-goto="notices.html">去消息页处理</button>' : ''}
       </div>`;
 
@@ -582,11 +585,18 @@
   function refresh() {
     if (!ME()) { unread = 0; paintBadge(); return; }
     notices().then(paintBadge).catch(() => {});
-    loadFriends(true).then((f) => {
-      const n = (f.incoming || []).length;
+    loadFriends(true).then(async (f) => {
+      /* 好友红点 = 待处理的好友申请 + 未读私聊 */
+      let n = (f.incoming || []).length;
+      try {
+        const r = await DB().database.rpc('club_msg_unread');
+        const v = r && r.data;
+        const num = typeof v === 'number' ? v : Number(v);
+        if (Number.isFinite(num)) n += num;
+      } catch (e) { /* 未登录或接口还没就位，忽略 */ }
       const el = $('#snavFriendCount');
       if (el) {
-        if (n > 0) { el.textContent = String(n); el.classList.remove('is-hidden'); }
+        if (n > 0) { el.textContent = n > 99 ? '99+' : String(n); el.classList.remove('is-hidden'); }
         else el.classList.add('is-hidden');
       }
     }).catch(() => {});
