@@ -59,6 +59,71 @@
       '<br /><a href="travel.html">← 返回游记列表</a></p>';
   }
 
+  /* ---------- 删帖：发布人删自己的，站长删任何一条 ---------- */
+  /* 站长身份是登录后异步校验出来的，可能比正文晚一步到 */
+  function isBoss() {
+    try {
+      return Boolean(typeof Admin !== 'undefined' && Admin && typeof Admin.isAdmin === 'function' && Admin.isAdmin());
+    } catch (e) { return false; }
+  }
+
+  function delMarkup(p) {
+    if (!p.entryId) return '';
+    const mine = Boolean(p.mine);
+    if (!mine && !isBoss()) return '';
+    return '<button class="tp-del" type="button" data-del="' + esc(p.entryId) + '">' +
+      (mine ? '删除这篇' : '删除这篇（站长）') + '</button>';
+  }
+
+  function askDelete(p, btn) {
+    const name = p.title ? '《' + p.title + '》' : '这篇游记';
+    if (!window.confirm('删掉之后就找不回来了，确定删除' + name + '？')) return;
+    let c = null;
+    try { c = (typeof cloud !== 'undefined') ? cloud : null; } catch (e) { c = null; }
+    if (!c) { alert('网络不太稳，刷新一下再试'); return; }
+    const old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '删除中…';
+    c.database.rpc('club_entry_delete', { p_id: Number(p.entryId) }).then(function (res) {
+      if (res && res.error) throw res.error;
+      location.replace('travel.html');
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = old;
+      alert('删不掉：' + ((err && err.message) || '刷新后再试一次'));
+    });
+  }
+
+  function bindDelete(p) {
+    if (!p.entryId) return;
+    function wire(btn) {
+      if (!btn || btn.dataset.wired) return;
+      btn.dataset.wired = '1';
+      btn.addEventListener('click', function () { askDelete(p, btn); });
+    }
+    wire(host.querySelector('[data-del]'));
+    if (p.mine || isBoss()) return;
+
+    /* 不是作者：等等站长校验结果，出来再把按钮补进脚注 */
+    let n = 0;
+    (function wait() {
+      if (isBoss()) {
+        const foot = host.querySelector('.tp-foot');
+        if (foot && !foot.querySelector('[data-del]')) {
+          const btn = document.createElement('button');
+          btn.className = 'tp-del';
+          btn.type = 'button';
+          btn.dataset.del = p.entryId;
+          btn.textContent = '删除这篇（站长）';
+          foot.insertBefore(btn, foot.querySelector('.btn-back'));
+          wire(btn);
+        }
+        return;
+      }
+      if (n++ < 15) setTimeout(wait, 200);
+    })();
+  }
+
   function render(p) {
     document.title = (p.title || '旅行游记') + ' · 部活の記憶';
     if (titleEl) titleEl.textContent = p.title || '无标题';
@@ -83,6 +148,7 @@
     const editBtn = (p.mine && p.entryId)
       ? '<a class="tp-edit" href="travel-edit.html?id=e-' + esc(p.entryId) + '">✎ 编辑这篇</a>'
       : '';
+    const delBtn = delMarkup(p);
     const stateNote = p.mine
       ? (p.entryStatus === 'pending'
         ? '<p class="tp-note tp-note--warn">这是你投的稿，现在还在待审核，只有你自己看得见。想改文字或配图，点下面的「编辑这篇」；改完会重新排队审核。</p>'
@@ -94,9 +160,10 @@
       stateNote +
       '<div class="tp-prose" id="tpProse">' + (p.body || '') + '</div>' +
       gallery +
-      '<div class="tp-foot">' + editBtn +
+      '<div class="tp-foot">' + editBtn + delBtn +
         '<a class="btn-back" href="travel.html"><i>←</i> 返回游记列表</a></div>';
 
+    bindDelete(p);
     promoteHeadings(host);
 
     /* 正文真正画出来了，才让下方的评论区接上 */

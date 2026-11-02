@@ -71,12 +71,14 @@
       </nav>
       <div class="snav-foot">
         <button class="snav-btn is-primary" id="editBtn" type="button" data-short="投稿"><span>＋ 投稿</span></button>
-        <button class="snav-btn is-hidden" id="reviewBtn" type="button" data-short="审核">
-          <span>审核</span><b class="badge-count is-hidden" id="reviewCount">0</b>
-        </button>
-        <a class="snav-btn is-hidden" id="adminBtn" href="admin.html" data-short="后台">
-          <span>后台</span>
-        </a>
+        <div class="snav-mini">
+          <button class="snav-btn is-hidden" id="reviewBtn" type="button" data-short="审核">
+            <span>审核</span><b class="badge-count is-hidden" id="reviewCount">0</b>
+          </button>
+          <a class="snav-btn is-hidden" id="adminBtn" href="admin.html" data-short="后台">
+            <span>后台</span>
+          </a>
+        </div>
         <div class="auth-area" id="authArea">
           <button class="auth-btn" id="loginBtn" type="button">登录</button>
         </div>
