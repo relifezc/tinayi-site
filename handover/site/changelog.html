@@ -136,6 +136,18 @@
   <ol class="cl-timeline">
     <li class="cl-entry">
       <span class="cl-dot"></span>
+      <div class="cl-date">2026.11.02 · 18:40</div>
+      <h2 class="cl-head">06 支持上传文档 · 修好新用户头像不显示<span class="cl-tag">已上线</span></h2>
+      <div class="cl-body">
+        <ul>
+          <li>06 历史文档的投稿现在能传 <b>pdf / Word / Excel / PPT / zip / txt</b>，不再只收图片。文档按原件保存、不做压缩，<b>文件名也保留</b>——下载下来还是「2021观影会总结.docx」，不是一串随机码。单个文件上限 12MB。</li>
+          <li>文档在页面上显示成一张带后缀标签的文件卡，点一下直接下载；图片照旧是缩略图。</li>
+          <li>修好一个头像 bug：10 月 31 日之后注册的新用户，头像传上去了却显示裂图。原因是上传成功后存的是云端路径，而文件其实落在服务器磁盘上，两边对不上。已经把这 6 位同学的头像路径全部改正，代码也改成一律保存上传接口返回的真实路径。</li>
+        </ul>
+      </div>
+    </li>
+    <li class="cl-entry">
+      <span class="cl-dot"></span>
       <div class="cl-date">2026.10.31 · 17:40</div>
       <h2 class="cl-head">投稿可以继续加图 · 上传统一压缩 · 黄赌毒自动拦截<span class="cl-tag">已上线</span></h2>
       <div class="cl-body">

@@ -1749,7 +1749,10 @@ const Profile = (function () {
           saveBtn.classList.remove('is-loading');
           return;
         }
-        avatarPath = path;
+        /* 必须存上传接口返回的真实路径（uploads/<uid>/xxx.jpg），
+           不能用上面拼出来的 <uid>/avatars/xxx.jpg —— 那个会拼成 Supabase 地址，
+           而文件其实在服务器磁盘上，结果就是头像裂图。 */
+        avatarPath = (up && up.data && up.data.path) || path;
       } catch (err) {
         console.warn('头像处理失败', err && err.message);
         setStatus('头像处理失败，换一张图片试试。');
@@ -1909,7 +1912,9 @@ const Admin = (function () {
   function itemHTML(it) {
     const id = it.id;
     if (it.type === 'entry') {
-      const imgs = (it.images || []).map((p) => `<img src="${escapeHTML(publicUrl(p))}" alt="" loading="lazy" />`).join('');
+      const imgs = (it.images || []).map((p) => (isDocPath(p)
+        ? fileCardHTML(p)
+        : `<img src="${escapeHTML(publicUrl(p))}" alt="" loading="lazy" />`)).join('');
       return `
       <div class="rev-item">
         <div class="rev-main">
@@ -2354,6 +2359,27 @@ function publicUrl(path) {
   return String(path);
 }
 
+/* ---------- 文档类附件：pdf / word / excel / ppt / zip / txt ----------
+   上传时服务端存成「时间戳-随机_原文件名.ext」，显示时把前缀去掉。 */
+const DOC_EXT_RE = /\.(pdf|docx?|xlsx?|pptx?|zip|txt)$/i;
+function isDocPath(p) { return DOC_EXT_RE.test(String(p || '')); }
+function isDocFile(f) { return DOC_EXT_RE.test(String((f && f.name) || '')); }
+function fileNameOf(p) {
+  const base = String(p || '').split('/').pop() || '文件';
+  const i = base.indexOf('_');
+  return i > 0 ? base.slice(i + 1) : base;
+}
+function fileCardHTML(p) {
+  const u = escapeHTML(publicUrl(p));
+  const name = fileNameOf(p);
+  const ext = (DOC_EXT_RE.exec(name) || ['', '文件'])[1].toUpperCase();
+  return `<a class="entry-file" href="${u}" download target="_blank" rel="noopener">
+      <span class="entry-file__ext">${escapeHTML(ext)}</span>
+      <span class="entry-file__name">${escapeHTML(name)}</span>
+      <span class="entry-file__dl">下载</span>
+    </a>`;
+}
+
 function dateText(ts) {
   try { return new Date(ts).toLocaleDateString('zh-CN'); } catch (e) { return ''; }
 }
@@ -2396,12 +2422,14 @@ const Entries = (function () {
 
   function cardHTML(e) {
     const imgs = (e.images || []).map((p) => {
+      if (isDocPath(p)) return fileCardHTML(p);
       const u = escapeHTML(publicUrl(p));
       return `<figure data-full="${u}"><img src="${u}" alt="" loading="lazy" /></figure>`;
     }).join('');
     const mine = Boolean(state.user && e.owner_id && e.owner_id === state.user.id);
     const boss = (typeof Admin !== 'undefined' && Admin && typeof Admin.isOwner === 'function') && Admin.isOwner();
     const count = (e.images || []).length;
+    const docCount = (e.images || []).filter(isDocPath).length;
     /* 作者本人能给自己加图；站长所有板块都能加 */
     const canAdd = (mine || boss) && count < 40;
     const addTile = canAdd
@@ -2414,7 +2442,7 @@ const Entries = (function () {
         ${e.body ? `<p>${escapeHTML(e.body)}</p>` : ''}
         ${imgs || addTile ? `<div class="entry-imgs">${imgs}${addTile}</div>` : ''}
         <span class="entry-meta">${escapeHTML(e.author_name || '社内同学')} · ${escapeHTML(dateText(e.created_at))}
-          ${count ? `<i class="entry-count">${count} 张</i>` : ''}${
+          ${count ? `<i class="entry-count">${count} ${docCount ? '个文件' : '张'}</i>` : ''}${
           mine ? ` <button class="entry-del" type="button" data-takedown-entry="${e.id}"
             data-title="${escapeHTML(e.title || '无标题')}">申请删除</button>` : ''
         }</span>
@@ -2547,11 +2575,17 @@ const Entries = (function () {
 
   function renderPrev() {
     if (!prev) return;
-    prev.innerHTML = picked.map((p, i) => `
-      <div class="up-thumb">
-        <img src="${p.url}" alt="" />
-        <button type="button" data-rm="${i}" aria-label="移除这张">✕</button>
-      </div>`).join('');
+    prev.innerHTML = picked.map((p, i) => {
+      const doc = isDocFile(p.file);
+      const thumb = doc
+        ? `<span class="up-thumb__doc">${escapeHTML(((DOC_EXT_RE.exec(p.file.name) || ['', '文件'])[1]).toUpperCase())}</span>`
+        : `<img src="${p.url}" alt="" />`;
+      return `
+      <div class="up-thumb${doc ? ' up-thumb--doc' : ''}" title="${escapeHTML(p.file.name)}">
+        ${thumb}
+        <button type="button" data-rm="${i}" aria-label="移除这个">✕</button>
+      </div>`;
+    }).join('');
   }
 
   function open(opts) {
@@ -2597,8 +2631,13 @@ const Entries = (function () {
     const files = Array.from(e.target.files || []);
     files.forEach((f) => {
       if (picked.length >= MAX) return;
-      if (f.size > 12 * 1024 * 1024) { setStatus('单张图不要超过 12MB。'); return; }
-      picked.push({ file: f, url: URL.createObjectURL(f) });
+      if (f.size > 12 * 1024 * 1024) { setStatus('单个文件不要超过 12MB。'); return; }
+      const doc = isDocFile(f);
+      if (!doc && !/^image\//.test(f.type || '')) {
+        setStatus('只收图片，和 pdf / word / excel / ppt / zip / txt。');
+        return;
+      }
+      picked.push({ file: f, url: doc ? '' : URL.createObjectURL(f) });
     });
     e.target.value = '';
     renderPrev();
@@ -2621,22 +2660,28 @@ const Entries = (function () {
 
     submitBtn.disabled = true;
     submitBtn.classList.add('is-loading');
-    setStatus(picked.length ? `正在上传图片（0/${picked.length}）…` : '提交中…');
+    setStatus(picked.length ? `正在上传（0/${picked.length}）…` : '提交中…');
 
     const paths = [];
     try {
       for (let i = 0; i < picked.length; i += 1) {
-        setStatus(`正在上传图片（${i + 1}/${picked.length}）…`);
-        const blob = await shrink(picked[i].file);
-        const path = cloud.storage.sharedPath(state.user.id, `entries/${Date.now()}-${i}.jpg`);
-        const up = await cloud.storage.upload(path, blob, { contentType: 'image/jpeg' });
+        const f = picked[i].file;
+        const doc = isDocFile(f);
+        setStatus(`正在上传${doc ? '文档' : '图片'}（${i + 1}/${picked.length}）…`);
+        const ext = doc ? (DOC_EXT_RE.exec(f.name) || ['.bin'])[0].toLowerCase() : '.jpg';
+        const path = cloud.storage.sharedPath(state.user.id, `entries/${Date.now()}-${i}${ext}`);
+        /* 文档按原件传，不做压缩；图片走 ClubImage 压到 1600px */
+        const payload = doc ? f : await shrink(f);
+        const up = await cloud.storage.upload(path, payload, {
+          contentType: doc ? (f.type || 'application/octet-stream') : 'image/jpeg'
+        });
         if (up && up.error) throw up.error;
         paths.push((up && up.data && up.data.path) || path);
       }
     } catch (err) {
       submitBtn.disabled = false;
       submitBtn.classList.remove('is-loading');
-      setStatus(`图片上传失败：${(err && (err.message || err.code)) || '稍后再试'}`, 'err');
+      setStatus(`上传失败：${(err && (err.message || err.code)) || '稍后再试'}`, 'err');
       return;
     }
 

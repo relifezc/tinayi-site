@@ -123,8 +123,11 @@
         return { data, error };
       },
       createSignedUrl: async function (path, ttl) {
-        const r = sb.storage.from(BUCKET).getPublicUrl(path);
-        return { data: (r.data && r.data.publicUrl) || null, error: null };
+        /* 走 publicUrl 统一判断：本站磁盘的图返回 /uploads/…，
+           云存储的图返回 Supabase 地址。不要直接调 getPublicUrl，
+           否则 uploads/ 开头的路径会被拼成 Supabase 地址而 404。 */
+        const u = storage.publicUrl(path);
+        return { data: u || null, error: null };
       }
     };
 

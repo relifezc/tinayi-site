@@ -299,12 +299,12 @@
         <textarea id="c-body" name="body" rows="5" maxlength="1200" placeholder="当时发生了什么、都有谁、为什么值得记下来"></textarea>
       </div>
       <div class="field">
-        <label>图片 <span class="opt">（选填，最多 9 张）</span></label>
+        <label>图片 / 文档 <span class="opt">（选填，最多 9 个）</span></label>
         <div class="uploader">
           <div class="uploader-row">
-            <button class="link-btn" type="button" id="cPick">＋ 选择图片</button>
-            <input id="cFiles" type="file" accept="image/*" multiple hidden />
-            <p class="uploader-hint">上传前自动压缩到 1600px（约 300KB 一张），单张 12MB 以内。</p>
+            <button class="link-btn" type="button" id="cPick">＋ 选择图片或文档</button>
+            <input id="cFiles" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt" multiple hidden />
+            <p class="uploader-hint">图片自动压到 1600px（约 300KB 一张）；文档按原件保存，文件名保留。单个 12MB 以内。</p>
           </div>
           <div class="uploader-grid" id="cPrev"></div>
         </div>

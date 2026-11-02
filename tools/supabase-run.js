@@ -33,5 +33,5 @@ function post(path, body) {
 (async () => {
   const r = await post(`/v1/projects/${REF}/database/query`, { query: sql });
   console.log('HTTP', r.status);
-  console.log(r.body.slice(0, 2000));
+  console.log(r.body);
 })();

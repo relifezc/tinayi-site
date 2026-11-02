@@ -663,6 +663,42 @@ body.deck-page { overflow: hidden; }
 .entry-imgs figure:hover img { transform: scale(1.03); }
 .entry-imgs img { transition: transform 0.4s var(--ease); }
 
+/* 文档类附件：pdf / word / excel / ppt / zip / txt */
+.entry-imgs .entry-file { grid-column: 1 / -1; }
+.entry-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.entry-file:hover { border-color: var(--ink-2); background: var(--paper-2); }
+.entry-file__ext {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: var(--paper-2);
+  border: 1px solid var(--line-soft);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.entry-file__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.entry-file__dl { flex: 0 0 auto; font-size: 11.5px; color: var(--muted); }
+
 /* 投稿卡片末尾的「继续加图」格子：作者和站长可见 */
 .entry-addimg {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -830,6 +866,20 @@ body.deck-page { overflow: hidden; }
   cursor: pointer;
 }
 .up-thumb button:hover { background: var(--danger); }
+
+/* 文档缩略格：只显示后缀，不预览内容 */
+.up-thumb--doc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-2);
+}
+.up-thumb__doc {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
 
 /* ---------- 账号信息 / 注销 ---------- */
 .acct-box {
