@@ -1,7 +1,7 @@
 {
- "date": "2026-10-31",
- "snapshotAt": "2026-10-31T17:58:20",
- "siteCodeCommit": "d9382a8",
- "bytes": 50008,
+ "date": "2026-11-02",
+ "snapshotAt": "2026-11-02T18:10:20",
+ "siteCodeCommit": "29c87b6",
+ "bytes": 81802,
  "note": "数据库全量快照。每周一份，覆盖 latest/db.json，旧版本在分支历史里。"
 }
