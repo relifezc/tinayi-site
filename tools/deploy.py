@@ -24,7 +24,7 @@ PWD = os.environ.get('TINAYI_PASS', '1365047758@zc')
 ROOT = '/var/www/tinayi'
 
 LOCAL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'handover', 'site')
-CODE_EXT = ('.html', '.js', '.css', '.json', '.svg', '.ico', '.txt', '.webmanifest')
+CODE_EXT = ('.html', '.js', '.css', '.json', '.svg', '.ico', '.png', '.txt', '.webmanifest')
 
 
 def code_files():
