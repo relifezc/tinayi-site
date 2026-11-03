@@ -727,6 +727,16 @@
   initDeck();
   initSakura();
 
+  /* 右下角看板娘：companion.js 会自己注入样式和 DOM，异步加载即可 */
+  (function loadCompanion() {
+    try {
+      const s = document.createElement('script');
+      s.src = 'companion.js?v=2';
+      s.async = true;
+      document.body.appendChild(s);
+    } catch (e) { /* 忽略 */ }
+  })();
+
   window.ShellUI = {
     confirm: confirmDialog,
     scrollToPanel,
