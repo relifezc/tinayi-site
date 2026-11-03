@@ -1905,7 +1905,7 @@ body[data-sakura] .page-desc { color: var(--ink-2); }
     position: fixed;
     top: 0; right: 0; bottom: 0; left: var(--content-left, 0px);
     z-index: -1; pointer-events: none;
-    background: rgba(252, 251, 249, 0.42);
+    background: rgba(252, 251, 249, 0.62);
   }
 }
 
