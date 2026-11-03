@@ -731,7 +731,7 @@
   (function loadCompanion() {
     try {
       const s = document.createElement('script');
-      s.src = 'companion.js?v=2';
+      s.src = 'companion.js?v=3';
       s.async = true;
       document.body.appendChild(s);
     } catch (e) { /* 忽略 */ }
