@@ -12,26 +12,47 @@
 
   const NAME = '小翼';
   const IMG = 'assets/companion/upper.png';
+  const HAIR = 'assets/companion/hair.png';
 
   const CSS = `
   #companion-root{position:fixed;right:12px;bottom:0;z-index:70;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
   .cp-figure{position:relative;pointer-events:auto;cursor:pointer;width:clamp(120px,14vw,190px);height:auto;
     border:0;background:transparent;padding:0;margin:0;
     transform-origin:50% 100%;transition:transform .35s ease;-webkit-tap-highlight-color:transparent}
-  .cp-figure img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(90,70,90,.28))}
-  /* 躯干：呼吸 + 左右轻摆 + 带一点透视的转体，别像一张纸牌 */
   .cp-figure{perspective:700px}
-  .cp-figure .cp-body{animation:cp-idle 6.8s ease-in-out infinite;transform-origin:50% 74%;will-change:transform}
-  @keyframes cp-idle{
-    0%,100%{transform:translateY(0) rotateZ(0deg) rotateY(0deg) scale(1)}
-    12%{transform:translateY(-3px) rotateZ(-1.3deg) rotateY(-4deg) scale(1.006)}
-    26%{transform:translateY(-6px) rotateZ(0.5deg) rotateY(3.2deg) scale(1.014)}
-    40%{transform:translateY(-2px) rotateZ(1.4deg) rotateY(-2deg) scale(1.006)}
-    54%{transform:translateY(-7px) rotateZ(-0.4deg) rotateY(4.5deg) scale(1.016)}
-    68%{transform:translateY(-3px) rotateZ(0.9deg) rotateY(-3deg) scale(1.008)}
-    82%{transform:translateY(-5px) rotateZ(-1deg) rotateY(1.5deg) scale(1.012)}
+  .cp-rig{position:relative;display:block}
+  .cp-base{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(90,70,90,.28))}
+  .cp-hair{position:absolute;left:0;top:0;width:100%;height:auto;display:block;
+    animation:cp-hair 5.2s ease-in-out infinite;transform-origin:50% 12%;will-change:transform}
+  /* 头发：轻轻左右飘，跟身体的节奏错开 */
+  @keyframes cp-hair{
+    0%,100%{transform:translateX(0) rotateZ(0deg) skewX(0deg)}
+    25%{transform:translateX(2px) rotateZ(1.6deg) skewX(0.8deg)}
+    50%{transform:translateX(0) rotateZ(0deg) skewX(0deg)}
+    75%{transform:translateX(-2px) rotateZ(-1.6deg) skewX(-0.8deg)}
   }
-  .cp-figure:hover .cp-body{animation-play-state:paused}
+  /* 躯干：呼吸 + 左右摆（带动双臂）+ 带一点透视的转体 */
+  .cp-body{animation:cp-idle 6.8s ease-in-out infinite;transform-origin:50% 74%;will-change:transform}
+  @keyframes cp-idle{
+    0%,100%{transform:translateX(0) translateY(0) rotateZ(0deg) rotateY(0deg) scale(1)}
+    12%{transform:translateX(-2px) translateY(-3px) rotateZ(-2deg) rotateY(-4deg) scale(1.006)}
+    26%{transform:translateX(0) translateY(-6px) rotateZ(0.6deg) rotateY(3.2deg) scale(1.014)}
+    40%{transform:translateX(2px) translateY(-2px) rotateZ(2.2deg) rotateY(-2deg) scale(1.006)}
+    54%{transform:translateX(0) translateY(-7px) rotateZ(-0.5deg) rotateY(4.5deg) scale(1.016)}
+    68%{transform:translateX(-2px) translateY(-3px) rotateZ(1.2deg) rotateY(-3deg) scale(1.008)}
+    82%{transform:translateX(1px) translateY(-5px) rotateZ(-1.4deg) rotateY(1.5deg) scale(1.012)}
+  }
+  /* 偶尔的小动作：每隔约 11 秒，突然踮一下脚、偏一下头再回正 */
+  .cp-rig{animation:cp-fidget 11s ease-in-out infinite}
+  @keyframes cp-fidget{
+    0%,84%{transform:translateY(0) rotateZ(0deg)}
+    88%{transform:translateY(-6px) rotateZ(-3.5deg) scale(1.02)}
+    92%{transform:translateY(-9px) rotateZ(2.5deg) scale(1.03)}
+    96%{transform:translateY(-2px) rotateZ(0deg) scale(1.01)}
+    100%{transform:translateY(0) rotateZ(0deg) scale(1)}
+  }
+  .cp-figure:hover .cp-body,
+  .cp-figure:hover .cp-hair{animation-play-state:paused}
   .cp-figure.is-hop{animation:cp-hop .5s ease}
   @keyframes cp-hop{0%{transform:translateY(0)}35%{transform:translateY(-16px)}100%{transform:translateY(0)}}
 
@@ -163,7 +184,10 @@
         '</div>' +
       '</div>' +
       '<button class="cp-figure" id="cpFigure" type="button" aria-label="和小翼聊天">' +
-        '<span class="cp-body"><img src="' + IMG + '" alt="小翼" /></span>' +
+        '<span class="cp-body"><span class="cp-rig">' +
+          '<img class="cp-base" src="' + IMG + '" alt="小翼" />' +
+          '<img class="cp-hair" src="' + HAIR + '" alt="" aria-hidden="true" />' +
+        '</span></span>' +
       '</button>';
     document.body.appendChild(root);
     return root;
