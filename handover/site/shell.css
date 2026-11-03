@@ -1649,7 +1649,7 @@ body[data-sakura] {
     z-index: -1;
     pointer-events: none;
     background-image:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(252, 250, 246, 0.3) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 40%, rgba(252, 250, 246, 0.16) 100%),
       url('assets/bg/bg09.jpg');
     background-size: cover, contain;
     background-position: center, center;
@@ -1665,19 +1665,33 @@ body[data-sakura] {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.3) 55%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.16) 55%, rgba(255, 255, 255, 0) 100%);
 }
+/* 衬底是 z-index:1 的图层，会把页头文字压在自己下面一起泛白；
+   把文字提到衬底之上，字才是实的深色，衬底只负责压亮背景。 */
+.page-hero--cover > * { position: relative; z-index: 2; }
 @media (max-width: 820px) {
   body[data-sakura] { background-attachment: scroll, scroll; }
+  /* 手机上照片贴着页头顶端，标题区正好压在彩带最花的地方，
+     只把页头这一条压亮一点，照片其余部分仍然清晰 */
+  .page-hero--cover::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.24) 55%, rgba(255, 255, 255, 0.04) 100%);
+  }
 }
 
 /* 09 背景清晰可见，页头文字加白晕保证在亮图上也能读清 */
 body[data-sakura] .page-kicker,
 body[data-sakura] .page-desc { color: var(--ink); }
-body[data-sakura] .page-title,
-body[data-sakura] .page-kicker,
+/* 标题字号大，可以吃比较散的晕；正文行只有 14.5px，晕太散会把笔画糊掉，改成紧贴的硬边白描 */
+body[data-sakura] .page-title {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 24px rgba(255, 255, 255, 0.6);
+}
 body[data-sakura] .page-desc {
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8), 0 0 22px rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9), 0 0 3px rgba(255, 255, 255, 0.75);
+}
+/* kicker 只有 11px，字又带字距，3px 的晕几乎把笔画淹了，只留贴边的一层 */
+body[data-sakura] .page-kicker {
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.85), 0 0 1px rgba(255, 255, 255, 0.7);
 }
 #travel .label { color: var(--ink-2); }
 
@@ -1724,7 +1738,7 @@ body[data-sakura] .page-desc {
   .travel-intro { grid-template-columns: 1fr; }
   body[data-sakura] {
     background-image:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.16) 42%, rgba(252, 250, 246, 0.38) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(252, 250, 246, 0.2) 100%),
       url('assets/bg/bg09.jpg');
     background-size: cover, 100% auto;
     /* 长页面里竖直居中会飘到中间，这里贴顶，照片就在页头后面 */
@@ -1919,7 +1933,7 @@ body[data-sakura] .page-desc {
     position: fixed;
     top: 0; right: 0; bottom: 0; left: var(--content-left, 0px);
     z-index: -1; pointer-events: none;
-    background: rgba(252, 251, 249, 0.12);
+    background: rgba(252, 251, 249, 0.03);
   }
 }
 
