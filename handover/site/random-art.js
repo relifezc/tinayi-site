@@ -48,8 +48,14 @@
   function ensureVeil() {
     if (document.getElementById('raVeil')) return;
     const style = document.createElement('style');
-    style.textContent = '.ra-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;' +
-      'background:rgba(251,249,245,.82)}';
+    style.textContent =
+      '.ra-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;' +
+      'background:rgba(251,249,245,.82)}\n' +
+      /* 旅行页背景挂在 body[data-sakura]::before 上（不是 .panel-bg），
+         用变量把那张图也换成随机壁纸，保留原来的白纱渐变保证可读 */
+      'body[data-sakura].ra-bg-on::before{background-image:' +
+      'linear-gradient(180deg,rgba(255,255,255,.54) 0%,rgba(255,255,255,.46) 40%,rgba(252,250,246,.66) 100%),' +
+      'var(--ra-bg)!important;background-size:cover,cover!important;background-position:center,center!important}';
     document.head.appendChild(style);
     const veil = document.createElement('div');
     veil.id = 'raVeil';
@@ -73,6 +79,8 @@
     b.style.backgroundPosition = 'center';
     b.style.backgroundAttachment = 'fixed';
     b.style.backgroundRepeat = 'no-repeat';
+    b.style.setProperty('--ra-bg', 'url("' + seq[0].src + '")');
+    b.classList.add('ra-bg-on');
     panels().forEach(function (pb, i) {
       if (pb.dataset.raOrig === undefined) pb.dataset.raOrig = pb.style.backgroundImage || '';
       const it = seq[(i + 1) % seq.length];
@@ -89,6 +97,8 @@
     b.style.backgroundPosition = '';
     b.style.backgroundAttachment = '';
     b.style.backgroundRepeat = '';
+    b.style.removeProperty('--ra-bg');
+    b.classList.remove('ra-bg-on');
     panels().forEach(function (pb) {
       if (pb.dataset.raOrig !== undefined) {
         pb.style.backgroundImage = pb.dataset.raOrig;
