@@ -730,7 +730,7 @@
   /* 右下角看板娘 + 右键彩蛋：各自注入样式和 DOM，异步加载即可 */
   (function loadExtras() {
     try {
-      ['companion.js?v=6', 'random-art.js?v=7'].forEach(function (src) {
+      ['companion.js?v=6', 'random-art.js?v=8'].forEach(function (src) {
         const s = document.createElement('script');
         s.src = src;
         s.async = true;
