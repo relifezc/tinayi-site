@@ -33,12 +33,17 @@
     return loading;
   }
 
-  /* 白纱层：盖在背景图之上、正文之下，保证能看清字；没换背景时不注入 */
+  /* 白纱层 + 覆盖首页/子页各屏背景的规则；没换背景时不注入 */
   function ensureVeil() {
     if (document.getElementById('raVeil')) return;
     const style = document.createElement('style');
-    style.textContent = '.ra-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;' +
-      'background:rgba(251,249,245,.82)}';
+    style.textContent =
+      '.ra-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;' +
+      'background:rgba(251,249,245,.82)}\n' +
+      /* 首页的每一屏（.panel-bg）和各子页页头都有自己那张背景图，会把 body 背景盖住，
+         这里用变量把它们的图也一起换成随机壁纸 */
+      '.ra-bg-on .panel-bg{background-image:var(--ra-bg)!important;' +
+      'background-size:cover!important;background-repeat:no-repeat!important;background-position:center!important}';
     document.head.appendChild(style);
     const veil = document.createElement('div');
     veil.id = 'raVeil';
@@ -57,6 +62,8 @@
     b.style.backgroundPosition = 'center';
     b.style.backgroundAttachment = 'fixed';
     b.style.backgroundRepeat = 'no-repeat';
+    b.style.setProperty('--ra-bg', 'url("' + it.src + '")');
+    b.classList.add('ra-bg-on');
     ensureVeil();
   }
   function clearBackground() {
@@ -66,6 +73,8 @@
     b.style.backgroundPosition = '';
     b.style.backgroundAttachment = '';
     b.style.backgroundRepeat = '';
+    b.style.removeProperty('--ra-bg');
+    b.classList.remove('ra-bg-on');
     removeVeil();
   }
 
