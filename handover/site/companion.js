@@ -19,8 +19,18 @@
     border:0;background:transparent;padding:0;margin:0;
     transform-origin:50% 100%;transition:transform .35s ease;-webkit-tap-highlight-color:transparent}
   .cp-figure img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(90,70,90,.28))}
-  .cp-figure .cp-body{animation:cp-breathe 4.2s ease-in-out infinite}
-  @keyframes cp-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
+  /* 躯干：呼吸 + 左右轻摆 + 带一点透视的转体，别像一张纸牌 */
+  .cp-figure{perspective:700px}
+  .cp-figure .cp-body{animation:cp-idle 6.8s ease-in-out infinite;transform-origin:50% 74%;will-change:transform}
+  @keyframes cp-idle{
+    0%,100%{transform:translateY(0) rotateZ(0deg) rotateY(0deg) scale(1)}
+    12%{transform:translateY(-3px) rotateZ(-1.3deg) rotateY(-4deg) scale(1.006)}
+    26%{transform:translateY(-6px) rotateZ(0.5deg) rotateY(3.2deg) scale(1.014)}
+    40%{transform:translateY(-2px) rotateZ(1.4deg) rotateY(-2deg) scale(1.006)}
+    54%{transform:translateY(-7px) rotateZ(-0.4deg) rotateY(4.5deg) scale(1.016)}
+    68%{transform:translateY(-3px) rotateZ(0.9deg) rotateY(-3deg) scale(1.008)}
+    82%{transform:translateY(-5px) rotateZ(-1deg) rotateY(1.5deg) scale(1.012)}
+  }
   .cp-figure:hover .cp-body{animation-play-state:paused}
   .cp-figure.is-hop{animation:cp-hop .5s ease}
   @keyframes cp-hop{0%{transform:translateY(0)}35%{transform:translateY(-16px)}100%{transform:translateY(0)}}
