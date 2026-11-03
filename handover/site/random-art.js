@@ -113,6 +113,13 @@
   }
 
   function init() {
+    /* 旅行游记自己有固定背景，别把随机壁纸和那层白纱糊上去。
+       之前只在右键时拦了 sakura 页，但「恢复上次选的图」是每次开页都跑的，
+       结果旅行页一进就被盖上一层 82% 的白纱，背景看着一直发白、发糊。 */
+    if (document.body && document.body.dataset && document.body.dataset.sakura) {
+      removeVeil();
+      return;
+    }
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
     if (saved && saved.length) setBackground(saved);
