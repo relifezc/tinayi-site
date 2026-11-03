@@ -1,8 +1,8 @@
 /* =========================================================
-   random-art.js —— 右键换背景（可记住）
+   random-art.js —— 右键换背景（每屏各随机一张，可记住）
    ---------------------------------------------------------
-   在页面空白处右键，随机挑一张画（assets/random/）铺成页面背景，
-   上面压一层半透明白纱保证文字可读。选择会记在本地，下次打开自动恢复。
+   在页面空白处右键：首页每一屏、子页页头、整页 body 各自随机挑一张画，
+   上面压半透明白纱保证文字可读。选择记在本地，下次打开自动恢复。
    由 shell.js 动态加载，全站通用。
    ========================================================= */
 (function () {
@@ -11,10 +11,9 @@
   window.__randomArt = true;
 
   const BASE = 'assets/random/';
-  const KEY = 'club_ra_bg_v1';
+  const KEY = 'club_ra_bg_v2';
   let list = null;
   let loading = null;
-  let lastIdx = -1;
 
   function loadList() {
     if (list) return Promise.resolve(list);
@@ -33,17 +32,24 @@
     return loading;
   }
 
-  /* 白纱层 + 覆盖首页/子页各屏背景的规则；没换背景时不注入 */
+  /* 打乱后取前 need 张（图库够大，天然不重复） */
+  function sample(items, need) {
+    const arr = items.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    const out = arr.slice(0, need);
+    while (out.length < need) out.push(arr[out.length % arr.length]);
+    return out;
+  }
+
+  /* 白纱层：盖在背景图之上、正文之下，保证能看清字；没换背景时不注入 */
   function ensureVeil() {
     if (document.getElementById('raVeil')) return;
     const style = document.createElement('style');
-    style.textContent =
-      '.ra-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;' +
-      'background:rgba(251,249,245,.82)}\n' +
-      /* 首页的每一屏（.panel-bg）和各子页页头都有自己那张背景图，会把 body 背景盖住，
-         这里用变量把它们的图也一起换成随机壁纸 */
-      '.ra-bg-on .panel-bg{background-image:var(--ra-bg)!important;' +
-      'background-size:cover!important;background-repeat:no-repeat!important;background-position:center!important}';
+    style.textContent = '.ra-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;' +
+      'background:rgba(251,249,245,.82)}';
     document.head.appendChild(style);
     const veil = document.createElement('div');
     veil.id = 'raVeil';
@@ -55,15 +61,25 @@
     if (v) v.remove();
   }
 
-  function setBackground(it) {
+  function panels() {
+    return Array.from(document.querySelectorAll('.panel-bg'));
+  }
+
+  /* seq[0] 给 body，seq[i+1] 给第 i 个 .panel-bg */
+  function setBackground(seq) {
     const b = document.body;
-    b.style.backgroundImage = 'url(' + it.src + ')';
+    b.style.backgroundImage = 'url(' + seq[0].src + ')';
     b.style.backgroundSize = 'cover';
     b.style.backgroundPosition = 'center';
     b.style.backgroundAttachment = 'fixed';
     b.style.backgroundRepeat = 'no-repeat';
-    b.style.setProperty('--ra-bg', 'url("' + it.src + '")');
-    b.classList.add('ra-bg-on');
+    panels().forEach(function (pb, i) {
+      if (pb.dataset.raOrig === undefined) pb.dataset.raOrig = pb.style.backgroundImage || '';
+      const it = seq[(i + 1) % seq.length];
+      pb.style.backgroundImage = 'url("' + it.src + '")';
+      pb.style.backgroundSize = 'cover';
+      pb.style.backgroundPosition = 'center';
+    });
     ensureVeil();
   }
   function clearBackground() {
@@ -73,12 +89,18 @@
     b.style.backgroundPosition = '';
     b.style.backgroundAttachment = '';
     b.style.backgroundRepeat = '';
-    b.style.removeProperty('--ra-bg');
-    b.classList.remove('ra-bg-on');
+    panels().forEach(function (pb) {
+      if (pb.dataset.raOrig !== undefined) {
+        pb.style.backgroundImage = pb.dataset.raOrig;
+        delete pb.dataset.raOrig;
+        pb.style.backgroundSize = '';
+        pb.style.backgroundPosition = '';
+      }
+    });
     removeVeil();
   }
 
-  /* 轻提示条：告诉用户换了哪张，并给个「恢复默认」 */
+  /* 轻提示条 */
   let toastTimer = null;
   function toast(text, withReset) {
     let t = document.getElementById('raToast');
@@ -99,7 +121,7 @@
         'font-size:12px;padding:0;text-decoration:underline">恢复默认</button>' : '');
     requestAnimationFrame(function () { t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)'; });
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(10px)'; }, 3200);
+    toastTimer = setTimeout(function () { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(10px)'; }, 3600);
   }
 
   function restoreDefault() {
@@ -111,13 +133,11 @@
   function applyBackground() {
     loadList().then(function (items) {
       if (!items.length) return;
-      let idx;
-      do { idx = Math.floor(Math.random() * items.length); } while (items.length > 1 && idx === lastIdx);
-      lastIdx = idx;
-      const it = items[idx];
-      setBackground(it);
-      try { localStorage.setItem(KEY, JSON.stringify({ src: it.src, name: it.name })); } catch (e) { /* 忽略 */ }
-      toast('背景 → ' + (it.name || '随机一张'), true);
+      const pn = panels().length;
+      const seq = sample(items, 1 + pn);
+      setBackground(seq);
+      try { localStorage.setItem(KEY, JSON.stringify(seq.map(function (x) { return { src: x.src, name: x.name }; }))); } catch (e) { /* 忽略 */ }
+      toast(pn > 1 ? '背景已更新 · ' + pn + ' 屏各一张' : '背景 → ' + (seq[0].name || '随机一张'), true);
     });
   }
 
@@ -125,7 +145,7 @@
   function init() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
-    if (saved && saved.src) setBackground(saved);
+    if (saved && saved.length) setBackground(saved);
   }
 
   init();
