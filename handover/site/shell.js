@@ -727,13 +727,15 @@
   initDeck();
   initSakura();
 
-  /* 右下角看板娘：companion.js 会自己注入样式和 DOM，异步加载即可 */
-  (function loadCompanion() {
+  /* 右下角看板娘 + 右键彩蛋：各自注入样式和 DOM，异步加载即可 */
+  (function loadExtras() {
     try {
-      const s = document.createElement('script');
-      s.src = 'companion.js?v=5';
-      s.async = true;
-      document.body.appendChild(s);
+      ['companion.js?v=6', 'random-art.js?v=2'].forEach(function (src) {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        document.body.appendChild(s);
+      });
     } catch (e) { /* 忽略 */ }
   })();
 

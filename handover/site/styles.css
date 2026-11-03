@@ -1416,7 +1416,8 @@ textarea.inp { min-height: 76px; resize: vertical; line-height: 1.75; }
 
 .fab {
   position: fixed;
-  right: clamp(16px, 3vw, 30px);
+  /* 挪到看板娘左侧，别跟她叠在一起 */
+  right: calc(clamp(120px, 14vw, 190px) + 22px);
   bottom: clamp(16px, 3vw, 30px);
   z-index: 45;
   display: inline-flex;

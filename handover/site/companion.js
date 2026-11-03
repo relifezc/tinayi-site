@@ -42,15 +42,7 @@
     68%{transform:translateX(-2px) translateY(-3px) rotateZ(1.2deg) rotateY(-3deg) scale(1.008)}
     82%{transform:translateX(1px) translateY(-5px) rotateZ(-1.4deg) rotateY(1.5deg) scale(1.012)}
   }
-  /* 偶尔的小动作：每隔约 11 秒，突然踮一下脚、偏一下头再回正 */
-  .cp-rig{animation:cp-fidget 11s ease-in-out infinite}
-  @keyframes cp-fidget{
-    0%,84%{transform:translateY(0) rotateZ(0deg)}
-    88%{transform:translateY(-6px) rotateZ(-3.5deg) scale(1.02)}
-    92%{transform:translateY(-9px) rotateZ(2.5deg) scale(1.03)}
-    96%{transform:translateY(-2px) rotateZ(0deg) scale(1.01)}
-    100%{transform:translateY(0) rotateZ(0deg) scale(1)}
-  }
+  /* 偶尔的小动作（已按需求移除） */
   .cp-figure:hover .cp-body,
   .cp-figure:hover .cp-hair{animation-play-state:paused}
   .cp-figure.is-hop{animation:cp-hop .5s ease}
