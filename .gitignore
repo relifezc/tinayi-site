@@ -4,7 +4,9 @@
 # ─────────────────────────────────────────────
 
 # 站点图片：420MB，靠每周备份保障，不进 Git
-handover/site/assets/
+handover/site/assets/*
+# 例外：右键彩蛋的图库（用户提供的 pixiv 收藏）纳入版本库
+!handover/site/assets/random/
 
 # 用户上传：只存在于服务器
 handover/site/uploads/
