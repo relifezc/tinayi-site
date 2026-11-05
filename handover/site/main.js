@@ -1346,7 +1346,18 @@ const Auth = (function () {
       pwdSubmit.classList.remove('is-loading');
     }
     if (result && result.error) {
-      setPwdStatus(result.error.message || fallback || '操作失败，请稍后再试。');
+      /* Supabase 的错误原文是英文（Invalid login credentials 之类），
+         对社员不太友好，这里把常见的几条翻成中文，其余照旧兜底。 */
+      const raw = String(result.error.message || '');
+      const low = raw.toLowerCase();
+      let msg = raw;
+      if (/invalid login credentials|invalid_credentials/.test(low)) msg = fallback || '邮箱或密码不对。';
+      else if (/email not confirmed/.test(low)) msg = '这个邮箱还没点确认链接，先去邮箱里点一下，再回来登录。';
+      else if (/user already registered|already registered/.test(low)) msg = '这个邮箱已经注册过了，直接登录就行。';
+      else if (/rate limit|too many requests/.test(low)) msg = '试得太频繁了，等一分钟再试。';
+      else if (/failed to fetch|networkerror|load failed|network request failed/.test(low)) msg = '连不上服务器，检查一下网络，或者稍后再试。';
+      else if (!msg) msg = fallback || '操作失败，请稍后再试。';
+      setPwdStatus(msg);
       return;
     }
     const data = (result && result.data) || {};
