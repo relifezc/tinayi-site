@@ -634,11 +634,6 @@
    "last_seen": "2026-10-31T02:58:58.745357+00:00"
   },
   {
-   "visitor_id": "a:fc84be8c-f9e0-4abd-a708-eee0bd3d144e",
-   "owner_id": "9f5524fd-92c9-4887-ab28-a66e0a642396",
-   "last_seen": "2026-11-09T10:03:42.040161+00:00"
-  },
-  {
    "visitor_id": "a:abf2772c-cfab-44d9-8866-4bcf3db29511",
    "owner_id": null,
    "last_seen": "2026-10-31T01:35:21.945815+00:00"
@@ -722,6 +717,11 @@
    "visitor_id": "a:6bfc3cde-051d-430b-a5e0-b47023638714",
    "owner_id": null,
    "last_seen": "2026-10-31T07:19:46.5919+00:00"
+  },
+  {
+   "visitor_id": "a:fc84be8c-f9e0-4abd-a708-eee0bd3d144e",
+   "owner_id": "9f5524fd-92c9-4887-ab28-a66e0a642396",
+   "last_seen": "2026-11-21T10:41:47.273455+00:00"
   },
   {
    "visitor_id": "a:37bc3b4b-e1b8-4da8-bc85-76be40459d8d",
@@ -4004,11 +4004,6 @@
    "last_seen": "2026-11-10T01:56:36.053452+00:00"
   },
   {
-   "visitor_id": "u:9f5524fd-92c9-4887-ab28-a66e0a642396:fc84be8c-f9e0-4abd-a708-eee0bd3d144e",
-   "owner_id": "9f5524fd-92c9-4887-ab28-a66e0a642396",
-   "last_seen": "2026-11-09T10:08:14.945283+00:00"
-  },
-  {
    "visitor_id": "a:e791030a-4ec2-45c9-9ab8-7ff2ffdc6804",
    "owner_id": null,
    "last_seen": "2026-11-09T10:31:39.644111+00:00"
@@ -4504,9 +4499,9 @@
    "last_seen": "2026-11-14T02:20:27.976153+00:00"
   },
   {
-   "visitor_id": "a:d28e0cc0-f86e-4df5-845f-0ee6ec42ce5a",
+   "visitor_id": "u:9d2bee0e-5480-41bf-a032-f366c1fdc0a1:d28e0cc0-f86e-4df5-845f-0ee6ec42ce5a",
    "owner_id": "9d2bee0e-5480-41bf-a032-f366c1fdc0a1",
-   "last_seen": "2026-11-14T02:55:44.346511+00:00"
+   "last_seen": "2026-11-17T17:29:28.577327+00:00"
   },
   {
    "visitor_id": "a:256528a9-3f90-4872-94bc-c989c62092eb",
@@ -4562,11 +4557,6 @@
    "visitor_id": "a:f1b2bc1d-4b28-492c-a92b-b0acb47114ff",
    "owner_id": null,
    "last_seen": "2026-11-14T02:58:08.72441+00:00"
-  },
-  {
-   "visitor_id": "u:9d2bee0e-5480-41bf-a032-f366c1fdc0a1:d28e0cc0-f86e-4df5-845f-0ee6ec42ce5a",
-   "owner_id": "9d2bee0e-5480-41bf-a032-f366c1fdc0a1",
-   "last_seen": "2026-11-14T02:59:59.662362+00:00"
   },
   {
    "visitor_id": "u:4ecb325f-9793-4bf0-a462-0294314b7e2d:92fad4e1-5075-4573-8216-474d48f55a35",
@@ -4647,6 +4637,546 @@
    "visitor_id": "a:58074b3a-9080-422e-af65-02350c9ca822",
    "owner_id": null,
    "last_seen": "2026-11-15T08:21:32.978722+00:00"
+  },
+  {
+   "visitor_id": "a:83fc1685-6a4a-42b1-856e-666ec4d36082",
+   "owner_id": null,
+   "last_seen": "2026-11-15T12:05:11.358662+00:00"
+  },
+  {
+   "visitor_id": "a:503681b8-111a-4910-bed9-c8941cd472fb",
+   "owner_id": null,
+   "last_seen": "2026-11-15T12:30:26.076524+00:00"
+  },
+  {
+   "visitor_id": "a:738fc4e1-6dde-47fe-9e57-745549c8a989",
+   "owner_id": null,
+   "last_seen": "2026-11-15T16:05:37.9491+00:00"
+  },
+  {
+   "visitor_id": "a:d14e10fb-f4f5-42c7-afd6-9813e3539dc4",
+   "owner_id": null,
+   "last_seen": "2026-11-15T16:42:59.134967+00:00"
+  },
+  {
+   "visitor_id": "a:e1c0fa0a-d725-4e31-b889-b546fea23ce3",
+   "owner_id": null,
+   "last_seen": "2026-11-15T17:05:29.532787+00:00"
+  },
+  {
+   "visitor_id": "a:d33a00c5-6c54-40ea-9d18-cc51720bc562",
+   "owner_id": null,
+   "last_seen": "2026-11-15T17:20:38.31874+00:00"
+  },
+  {
+   "visitor_id": "a:8a6da7f9-0325-4e10-a4d3-e2b13feac7d2",
+   "owner_id": null,
+   "last_seen": "2026-11-15T17:25:28.05848+00:00"
+  },
+  {
+   "visitor_id": "a:73035979-f25f-4388-bb23-572ea6aa8104",
+   "owner_id": null,
+   "last_seen": "2026-11-15T18:07:30.213343+00:00"
+  },
+  {
+   "visitor_id": "a:d96c9b94-967f-4981-85e4-cbb8c9b74d60",
+   "owner_id": null,
+   "last_seen": "2026-11-15T18:39:27.400736+00:00"
+  },
+  {
+   "visitor_id": "a:832de283-cc81-4df6-867f-9912f457ba9d",
+   "owner_id": null,
+   "last_seen": "2026-11-15T19:15:35.668762+00:00"
+  },
+  {
+   "visitor_id": "a:f2d110ca-5981-46fa-8da1-faf1f3322955",
+   "owner_id": null,
+   "last_seen": "2026-11-15T19:32:09.304525+00:00"
+  },
+  {
+   "visitor_id": "a:c78801f1-d57f-49d5-ba41-1c795900b96f",
+   "owner_id": null,
+   "last_seen": "2026-11-15T19:52:41.137805+00:00"
+  },
+  {
+   "visitor_id": "a:cb5767df-b61b-4274-afd7-abe8d87e9da2",
+   "owner_id": null,
+   "last_seen": "2026-11-15T20:15:08.409999+00:00"
+  },
+  {
+   "visitor_id": "a:b23b91db-5276-4134-9849-c2366fd502c9",
+   "owner_id": null,
+   "last_seen": "2026-11-15T20:56:50.807122+00:00"
+  },
+  {
+   "visitor_id": "a:4afb25fe-224a-4150-af8d-f6f826b1c600",
+   "owner_id": null,
+   "last_seen": "2026-11-15T21:07:37.557051+00:00"
+  },
+  {
+   "visitor_id": "a:1f6430e2-6181-41c6-a5be-9cdeb34af523",
+   "owner_id": null,
+   "last_seen": "2026-11-15T22:21:37.280032+00:00"
+  },
+  {
+   "visitor_id": "a:c8e1c0d3-c8a3-4316-97a9-d5df8bfbb6b7",
+   "owner_id": null,
+   "last_seen": "2026-11-15T22:58:58.596635+00:00"
+  },
+  {
+   "visitor_id": "a:afc11cbe-d499-4542-9826-8cfd5df884cb",
+   "owner_id": null,
+   "last_seen": "2026-11-15T23:01:26.22247+00:00"
+  },
+  {
+   "visitor_id": "a:28f89057-bd5b-4f60-af9f-b782d2bdcdc5",
+   "owner_id": null,
+   "last_seen": "2026-11-15T23:11:12.427802+00:00"
+  },
+  {
+   "visitor_id": "a:245ca997-ea70-4add-9be7-0451c944394b",
+   "owner_id": null,
+   "last_seen": "2026-11-15T23:46:19.84286+00:00"
+  },
+  {
+   "visitor_id": "a:1ab2e592-92d2-42ac-9c71-dc0f22a66eb6",
+   "owner_id": null,
+   "last_seen": "2026-11-15T23:46:40.772958+00:00"
+  },
+  {
+   "visitor_id": "a:4323dc65-99ea-4bca-996d-47cb37d52e5a",
+   "owner_id": null,
+   "last_seen": "2026-11-16T00:29:36.957313+00:00"
+  },
+  {
+   "visitor_id": "a:7d4d8b4c-e5d6-4edd-92e2-0c3e147078e4",
+   "owner_id": null,
+   "last_seen": "2026-11-16T01:10:55.485032+00:00"
+  },
+  {
+   "visitor_id": "a:69f34ba4-d4f7-45c2-9e2b-cfdff9637974",
+   "owner_id": null,
+   "last_seen": "2026-11-16T01:31:35.735547+00:00"
+  },
+  {
+   "visitor_id": "a:efa8354f-84fc-4de0-af3c-863be644d342",
+   "owner_id": null,
+   "last_seen": "2026-11-16T01:53:16.981254+00:00"
+  },
+  {
+   "visitor_id": "a:843ba2af-0269-49f5-8e00-b7185cadf19b",
+   "owner_id": null,
+   "last_seen": "2026-11-20T21:16:10.063934+00:00"
+  },
+  {
+   "visitor_id": "a:35030a02-db3e-4d71-94ae-c4576afd6ee8",
+   "owner_id": null,
+   "last_seen": "2026-11-16T02:35:49.398048+00:00"
+  },
+  {
+   "visitor_id": "a:9c4dc326-2329-4d46-be23-ab76476b92be",
+   "owner_id": null,
+   "last_seen": "2026-11-16T04:01:28.141265+00:00"
+  },
+  {
+   "visitor_id": "a:0b5a95c0-e9fa-4115-af3d-5804f92efd27",
+   "owner_id": null,
+   "last_seen": "2026-11-16T04:05:29.248355+00:00"
+  },
+  {
+   "visitor_id": "a:d1971077-f468-43fe-8aa7-078e8b6fa5a6",
+   "owner_id": null,
+   "last_seen": "2026-11-16T04:42:36.651795+00:00"
+  },
+  {
+   "visitor_id": "a:efdb7965-53fe-4bc3-aa10-7079d5dbba7c",
+   "owner_id": null,
+   "last_seen": "2026-11-16T04:44:43.114491+00:00"
+  },
+  {
+   "visitor_id": "a:c9486790-d8b3-48a7-be14-f0ee73b402d3",
+   "owner_id": null,
+   "last_seen": "2026-11-16T05:25:38.98222+00:00"
+  },
+  {
+   "visitor_id": "a:c803a7da-425d-4972-82fd-0609689da2d3",
+   "owner_id": null,
+   "last_seen": "2026-11-16T05:35:54.24435+00:00"
+  },
+  {
+   "visitor_id": "a:05cd2261-18c9-4226-9bf5-8c714bad2102",
+   "owner_id": null,
+   "last_seen": "2026-11-16T06:09:05.000048+00:00"
+  },
+  {
+   "visitor_id": "a:8d527861-0b45-4516-8909-f8172fb77d70",
+   "owner_id": null,
+   "last_seen": "2026-11-16T07:34:33.204581+00:00"
+  },
+  {
+   "visitor_id": "a:cab2c9f8-ce1b-422a-96e9-3bb6c89538d8",
+   "owner_id": null,
+   "last_seen": "2026-11-16T07:50:56.522847+00:00"
+  },
+  {
+   "visitor_id": "a:490efb54-085a-4892-a67e-22a4e939ec8b",
+   "owner_id": null,
+   "last_seen": "2026-11-16T08:05:08.141429+00:00"
+  },
+  {
+   "visitor_id": "a:9558b380-a55a-4213-a3c5-66241d93cff4",
+   "owner_id": null,
+   "last_seen": "2026-11-16T08:14:54.489004+00:00"
+  },
+  {
+   "visitor_id": "a:bab2ddd0-1205-441e-8877-710913fec3b9",
+   "owner_id": null,
+   "last_seen": "2026-11-16T09:39:37.801107+00:00"
+  },
+  {
+   "visitor_id": "a:6bb432aa-f20d-443a-bd62-1ca80411ad4c",
+   "owner_id": null,
+   "last_seen": "2026-11-16T10:22:04.35093+00:00"
+  },
+  {
+   "visitor_id": "a:3e8386a3-2916-4bdb-922b-6cc974e79a9a",
+   "owner_id": null,
+   "last_seen": "2026-11-16T11:03:38.545438+00:00"
+  },
+  {
+   "visitor_id": "a:63daafb5-fbe0-46bc-b5e5-321fa8131985",
+   "owner_id": null,
+   "last_seen": "2026-11-16T11:46:50.694984+00:00"
+  },
+  {
+   "visitor_id": "a:c7c8ad4a-f9c9-4e8b-a8a5-12035619bad0",
+   "owner_id": null,
+   "last_seen": "2026-11-16T12:28:28.343503+00:00"
+  },
+  {
+   "visitor_id": "a:d9c591ac-3ef9-467e-99bb-9a9231803c60",
+   "owner_id": null,
+   "last_seen": "2026-11-16T13:10:58.604954+00:00"
+  },
+  {
+   "visitor_id": "a:12fde0e5-6a72-4bcd-a434-81ccd2e8701c",
+   "owner_id": null,
+   "last_seen": "2026-11-16T13:53:14.44505+00:00"
+  },
+  {
+   "visitor_id": "a:d957def9-0d28-4585-8047-c0eccf62b13b",
+   "owner_id": null,
+   "last_seen": "2026-11-16T14:01:34.253926+00:00"
+  },
+  {
+   "visitor_id": "a:6395f9c1-3c55-4756-a0df-871c5e0ee8b7",
+   "owner_id": null,
+   "last_seen": "2026-11-16T14:14:21.032614+00:00"
+  },
+  {
+   "visitor_id": "a:e6ae2280-c90b-46fa-a4bc-36ccbb46c7ec",
+   "owner_id": null,
+   "last_seen": "2026-11-16T14:35:38.146075+00:00"
+  },
+  {
+   "visitor_id": "a:5639d724-d666-4aca-bbf2-358060aed91a",
+   "owner_id": null,
+   "last_seen": "2026-11-16T15:18:03.975969+00:00"
+  },
+  {
+   "visitor_id": "a:v-7pbxjhngemvmwphlg4k",
+   "owner_id": null,
+   "last_seen": "2026-11-20T21:24:14.559153+00:00"
+  },
+  {
+   "visitor_id": "a:d25b1d9e-745d-4cd1-bced-61738b471477",
+   "owner_id": null,
+   "last_seen": "2026-11-16T15:22:47.593119+00:00"
+  },
+  {
+   "visitor_id": "a:a7335766-b06c-481e-b996-93b3c3697d7f",
+   "owner_id": null,
+   "last_seen": "2026-11-16T20:29:54.040632+00:00"
+  },
+  {
+   "visitor_id": "a:f95e8a12-5147-4e7f-9310-0cb074bf2605",
+   "owner_id": null,
+   "last_seen": "2026-11-16T20:48:32.863952+00:00"
+  },
+  {
+   "visitor_id": "a:723b99fa-392d-4a2b-a57d-b2686e39f883",
+   "owner_id": null,
+   "last_seen": "2026-11-16T21:07:19.106758+00:00"
+  },
+  {
+   "visitor_id": "a:2f7c1ea0-99ed-4a22-a4bf-3fd4851d5f89",
+   "owner_id": null,
+   "last_seen": "2026-11-17T00:21:10.93447+00:00"
+  },
+  {
+   "visitor_id": "a:718f3778-b6c4-4e95-97db-34b280f85b0a",
+   "owner_id": null,
+   "last_seen": "2026-11-17T02:17:05.786506+00:00"
+  },
+  {
+   "visitor_id": "a:6422be23-9f3d-4c1d-8058-95809321f36f",
+   "owner_id": null,
+   "last_seen": "2026-11-17T02:48:02.459912+00:00"
+  },
+  {
+   "visitor_id": "a:516c2f89-0772-4294-991e-b67c978966da",
+   "owner_id": null,
+   "last_seen": "2026-11-17T02:49:08.126561+00:00"
+  },
+  {
+   "visitor_id": "a:7b2c8b9d-cbcd-46d2-9a0e-c06ac01da263",
+   "owner_id": null,
+   "last_seen": "2026-11-17T02:50:29.997062+00:00"
+  },
+  {
+   "visitor_id": "a:bf679c6b-cc23-40a4-8334-d5ac14731730",
+   "owner_id": null,
+   "last_seen": "2026-11-17T06:23:24.032617+00:00"
+  },
+  {
+   "visitor_id": "a:eeee4f72-79d9-4850-816c-1462c25ca785",
+   "owner_id": null,
+   "last_seen": "2026-11-17T11:24:08.847399+00:00"
+  },
+  {
+   "visitor_id": "a:c3291ffe-00d5-4ef0-a8ae-e8c839d62c4a",
+   "owner_id": null,
+   "last_seen": "2026-11-17T12:39:24.384752+00:00"
+  },
+  {
+   "visitor_id": "a:fe398471-032a-489f-87ae-3cad2b7d8900",
+   "owner_id": null,
+   "last_seen": "2026-11-17T12:52:07.602232+00:00"
+  },
+  {
+   "visitor_id": "a:294ede44-7505-44e5-ba64-46822ac0e5d3",
+   "owner_id": null,
+   "last_seen": "2026-11-17T12:52:30.375852+00:00"
+  },
+  {
+   "visitor_id": "a:50614c4a-df76-4d2e-ad3f-4e1ddfa2cc1a",
+   "owner_id": null,
+   "last_seen": "2026-11-17T12:52:55.216626+00:00"
+  },
+  {
+   "visitor_id": "a:132e75bc-b37e-4b29-9f1a-b95d0b3c126b",
+   "owner_id": null,
+   "last_seen": "2026-11-17T13:54:31.474275+00:00"
+  },
+  {
+   "visitor_id": "a:d28e0cc0-f86e-4df5-845f-0ee6ec42ce5a",
+   "owner_id": "9d2bee0e-5480-41bf-a032-f366c1fdc0a1",
+   "last_seen": "2026-11-17T17:29:28.230077+00:00"
+  },
+  {
+   "visitor_id": "a:4db69d1a-3f04-41c6-82c1-29fdb2fbed30",
+   "owner_id": null,
+   "last_seen": "2026-11-17T22:55:38.709865+00:00"
+  },
+  {
+   "visitor_id": "a:964e0a56-57aa-45fd-a179-83a7356db4d0",
+   "owner_id": null,
+   "last_seen": "2026-11-17T22:57:54.053227+00:00"
+  },
+  {
+   "visitor_id": "a:86fde0af-3ce1-4d96-b276-4060870ce38f",
+   "owner_id": null,
+   "last_seen": "2026-11-18T00:54:07.817431+00:00"
+  },
+  {
+   "visitor_id": "a:f4037340-4c83-485e-8035-7b7048546a20",
+   "owner_id": null,
+   "last_seen": "2026-11-18T01:10:06.816169+00:00"
+  },
+  {
+   "visitor_id": "a:f0f218b3-a1b0-48cd-992a-b93a2aa62b90",
+   "owner_id": null,
+   "last_seen": "2026-11-18T05:49:18.12406+00:00"
+  },
+  {
+   "visitor_id": "a:94403ccb-fc33-49b0-8ff3-e1d9ac9ace6f",
+   "owner_id": null,
+   "last_seen": "2026-11-18T10:26:59.916057+00:00"
+  },
+  {
+   "visitor_id": "a:a8169426-8cf9-4e13-b3e8-366e280971ce",
+   "owner_id": null,
+   "last_seen": "2026-11-18T10:34:44.525934+00:00"
+  },
+  {
+   "visitor_id": "a:8519d9cf-d61f-4649-899d-cb600fb2665f",
+   "owner_id": null,
+   "last_seen": "2026-11-18T11:49:50.867983+00:00"
+  },
+  {
+   "visitor_id": "a:1493a13f-2acd-4601-b62b-42351ad3fc69",
+   "owner_id": null,
+   "last_seen": "2026-11-18T20:01:33.127997+00:00"
+  },
+  {
+   "visitor_id": "a:72f99cbb-3f55-482e-b935-a07011774ba2",
+   "owner_id": null,
+   "last_seen": "2026-11-18T21:25:39.545907+00:00"
+  },
+  {
+   "visitor_id": "a:21eca3f6-0ae6-44ad-aa15-eea9cecf76bf",
+   "owner_id": null,
+   "last_seen": "2026-11-18T23:55:41.37572+00:00"
+  },
+  {
+   "visitor_id": "a:80b4c3ec-4d33-4be2-84f1-a045e47ffb72",
+   "owner_id": null,
+   "last_seen": "2026-11-19T02:25:38.939445+00:00"
+  },
+  {
+   "visitor_id": "a:f828bf99-34eb-421a-a397-05a38d9c2ab4",
+   "owner_id": null,
+   "last_seen": "2026-11-19T04:17:23.197851+00:00"
+  },
+  {
+   "visitor_id": "a:d5365ca0-1a46-485e-8373-2b80220f3ebb",
+   "owner_id": null,
+   "last_seen": "2026-11-19T04:56:31.606543+00:00"
+  },
+  {
+   "visitor_id": "a:ab3fbe8f-796d-46dc-858f-aa2a0f6562a0",
+   "owner_id": null,
+   "last_seen": "2026-11-19T06:13:43.225032+00:00"
+  },
+  {
+   "visitor_id": "a:ea7486d5-c006-472e-b8bc-9e8f664e9af1",
+   "owner_id": null,
+   "last_seen": "2026-11-19T06:44:27.077605+00:00"
+  },
+  {
+   "visitor_id": "a:b715c451-6ee2-4903-bf3b-d5f6915638cb",
+   "owner_id": null,
+   "last_seen": "2026-11-19T07:24:14.610619+00:00"
+  },
+  {
+   "visitor_id": "a:50b41b2b-8798-415f-a03b-307b752e4a0b",
+   "owner_id": null,
+   "last_seen": "2026-11-19T08:07:21.533316+00:00"
+  },
+  {
+   "visitor_id": "a:510852d7-408b-468c-98ff-a74b1d8fe7f0",
+   "owner_id": null,
+   "last_seen": "2026-11-19T08:19:59.609024+00:00"
+  },
+  {
+   "visitor_id": "a:d63bef61-7c23-4340-87c3-9d9857485d80",
+   "owner_id": null,
+   "last_seen": "2026-11-19T10:39:55.911649+00:00"
+  },
+  {
+   "visitor_id": "a:53fbc62e-1968-47fc-8299-923e22fb0a5b",
+   "owner_id": null,
+   "last_seen": "2026-11-19T17:31:38.672874+00:00"
+  },
+  {
+   "visitor_id": "a:a2095efa-dbbd-46f6-8784-f6ca12e0100a",
+   "owner_id": null,
+   "last_seen": "2026-11-19T17:32:37.759039+00:00"
+  },
+  {
+   "visitor_id": "a:4ca02bd0-e353-4e03-8b8f-0d0d6f5487c3",
+   "owner_id": null,
+   "last_seen": "2026-11-19T17:33:13.392255+00:00"
+  },
+  {
+   "visitor_id": "a:a64a9ac2-2120-4453-8ee8-927108959382",
+   "owner_id": null,
+   "last_seen": "2026-11-19T23:31:53.310378+00:00"
+  },
+  {
+   "visitor_id": "a:c8328087-aeca-461c-b33b-57d529c9662f",
+   "owner_id": null,
+   "last_seen": "2026-11-20T00:03:55.275487+00:00"
+  },
+  {
+   "visitor_id": "a:dba14d74-8894-4c69-a4f0-48db1cd1566a",
+   "owner_id": null,
+   "last_seen": "2026-11-20T03:41:01.421676+00:00"
+  },
+  {
+   "visitor_id": "a:75e7c4aa-75ae-4913-9eb0-6169323c6c29",
+   "owner_id": null,
+   "last_seen": "2026-11-20T19:28:23.139592+00:00"
+  },
+  {
+   "visitor_id": "a:b51ddebc-cf26-41e9-9f51-04f10dc26e77",
+   "owner_id": null,
+   "last_seen": "2026-11-20T21:15:40.864167+00:00"
+  },
+  {
+   "visitor_id": "a:80963889-4ffa-40e8-a043-30822b37c9ca",
+   "owner_id": null,
+   "last_seen": "2026-11-20T21:15:53.466274+00:00"
+  },
+  {
+   "visitor_id": "a:0f0483f2-a5aa-44e2-8192-216b72db21fa",
+   "owner_id": null,
+   "last_seen": "2026-11-20T22:16:04.353181+00:00"
+  },
+  {
+   "visitor_id": "a:11f9fd02-8c94-44bb-b4fa-ce49ccc01b8e",
+   "owner_id": null,
+   "last_seen": "2026-11-20T23:56:05.020396+00:00"
+  },
+  {
+   "visitor_id": "a:aa5ac8d2-0702-4bae-a5f9-97cf00d3d34b",
+   "owner_id": null,
+   "last_seen": "2026-11-21T02:20:08.666126+00:00"
+  },
+  {
+   "visitor_id": "u:9f5524fd-92c9-4887-ab28-a66e0a642396:fc84be8c-f9e0-4abd-a708-eee0bd3d144e",
+   "owner_id": "9f5524fd-92c9-4887-ab28-a66e0a642396",
+   "last_seen": "2026-11-21T10:42:11.592049+00:00"
+  },
+  {
+   "visitor_id": "a:83fa8029-04a7-48d4-8063-bc8667823849",
+   "owner_id": null,
+   "last_seen": "2026-11-21T11:15:19.511544+00:00"
+  },
+  {
+   "visitor_id": "a:3ad42954-2d09-4508-9a78-37cb8045dea2",
+   "owner_id": null,
+   "last_seen": "2026-11-21T05:50:31.787888+00:00"
+  },
+  {
+   "visitor_id": "a:3687e924-415f-45e1-8a9d-780a8950b75e",
+   "owner_id": null,
+   "last_seen": "2026-11-21T08:21:43.867471+00:00"
+  },
+  {
+   "visitor_id": "a:e4b71043-216f-43ea-9bbe-c60be0c5ecfb",
+   "owner_id": null,
+   "last_seen": "2026-11-21T17:35:35.051146+00:00"
+  },
+  {
+   "visitor_id": "a:c7c6adc0-d8e7-4de1-80ae-c9ecd85da2b0",
+   "owner_id": null,
+   "last_seen": "2026-11-21T15:05:25.681072+00:00"
+  },
+  {
+   "visitor_id": "a:e79d1c69-035f-4462-a765-cc1c02a1fe3e",
+   "owner_id": null,
+   "last_seen": "2026-11-22T00:21:33.842852+00:00"
+  },
+  {
+   "visitor_id": "a:27071bb3-9f48-49b3-93b4-1c8aee6ebfcd",
+   "owner_id": null,
+   "last_seen": "2026-11-22T06:30:17.080443+00:00"
+  },
+  {
+   "visitor_id": "a:8591003d-c466-4691-84a0-fbe32c6b03cc",
+   "owner_id": null,
+   "last_seen": "2026-11-22T08:17:37.997625+00:00"
   }
  ],
  "club_profiles": [],
@@ -4733,7 +5263,9 @@
    "status": "approved"
   }
  ],
- "club_revisions": [],
+ "club_revisions": {
+  "__error__": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+ },
  "club_settings": {
   "__error__": "HTTP 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.cl"
  },
@@ -4741,8 +5273,8 @@
  "club_views": [
   {
    "key": "home",
-   "count": 608,
-   "updated_at": "2026-11-15T05:43:01.094189+00:00"
+   "count": 678,
+   "updated_at": "2026-11-22T07:45:42.193861+00:00"
   }
  ],
  "club_years": [
@@ -4811,8 +5343,9 @@
  "__meta__": {
   "quality": "degraded-anon-rls-no-ssh",
   "reason": "Supabase 管理 API PAT 401 + 服务器 SSH 不可达（本次为 REST 降级导出）",
-  "tables_exported": 16,
+  "tables_exported": 15,
   "tables_failed": [
+   "club_revisions",
    "club_settings"
   ],
   "auth_users": "unavailable"
