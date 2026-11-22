@@ -5263,13 +5263,22 @@
    "status": "approved"
   }
  ],
- "club_revisions": {
-  "__error__": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。"
- },
+ "club_revisions": [],
  "club_settings": {
-  "__error__": "HTTP 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.cl"
+  "__error__": "HTTP 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.club_settings TO anon;\",\"message\":\"permission denied for table club_settings\"}"
  },
  "club_takedowns": [],
+ "club_travel_comments": [
+  {
+   "id": 8,
+   "post_key": "e-8",
+   "owner_id": "9f5524fd-92c9-4887-ab28-a66e0a642396",
+   "author_name": "19-云玩家",
+   "body": "1",
+   "status": "approved",
+   "created_at": "2026-11-02T10:55:24.020082+00:00"
+  }
+ ],
  "club_views": [
   {
    "key": "home",
@@ -5340,14 +5349,13 @@
   }
  ],
  "contact_messages": [],
+ "__auth_users__": {
+  "__error__": "管理 API PAT 失效，anon key 无权读取 auth.users"
+ },
  "__meta__": {
-  "quality": "degraded-anon-rls-no-ssh",
-  "reason": "Supabase 管理 API PAT 401 + 服务器 SSH 不可达（本次为 REST 降级导出）",
-  "tables_exported": 15,
-  "tables_failed": [
-   "club_revisions",
-   "club_settings"
-  ],
+  "quality": "degraded-anon-rls",
+  "reason": "Supabase 管理 API PAT 返回 401 Invalid access token",
+  "tables_exported": 17,
   "auth_users": "unavailable"
  }
 }
