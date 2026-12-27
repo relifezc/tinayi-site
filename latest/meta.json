@@ -1,8 +1,8 @@
 {
- "date": "2026-11-29",
- "snapshotAt": "2026-11-29T20:06:32",
+ "date": "2026-12-27",
+ "snapshotAt": "2026-12-27T15:59:18",
  "siteCodeCommit": "8c0cfea",
- "bytes": 175808,
+ "bytes": 212732,
  "quality": "degraded-anon-rls",
  "note": "管理 API PAT 失效，本份为 anon key 降级导出：受 RLS 限制，auth 用户清单缺失。"
 }
