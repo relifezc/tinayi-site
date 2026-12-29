@@ -1,6 +1,6 @@
 import paramiko, sys, time
 
-host = '43.103.55.5'; user = 'root'; pwd = '1365047758@zc'
+host = '43.103.55.5'; user = 'root'; pwd = '1365047758Zc'
 
 c = paramiko.SSHClient()
 c.set_missing_host_key_policy(paramiko.AutoAddPolicy())

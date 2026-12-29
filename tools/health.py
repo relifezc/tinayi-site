@@ -11,7 +11,7 @@ import paramiko
 
 HOST = '43.103.55.5'
 USER = 'root'
-PWD = '1365047758@zc'
+PWD = '1365047758Zc'
 ANON = 'sb_publishable_gKtwk_GgLG5P8sZ5FaxO_g_7tdMFJha'
 
 PAGES = ['/', '/photos.html', '/travel.html', '/discuss.html', '/docs.html', '/era.html',

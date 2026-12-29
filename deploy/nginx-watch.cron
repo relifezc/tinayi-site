@@ -1,0 +1,2 @@
+# nginx 挂了就拉起来（5 分钟一次），配合 systemd 的 Restart 双保险
+*/5 * * * * root systemctl is-active --quiet nginx || systemctl restart nginx >/dev/null 2>&1

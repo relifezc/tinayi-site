@@ -3,7 +3,7 @@
 import os, sys, time, posixpath, threading, queue
 import paramiko
 
-HOST, USER, PWD = '43.103.55.5', 'root', '1365047758@zc'
+HOST, USER, PWD = '43.103.55.5', 'root', '1365047758Zc'
 LOCAL = r'C:\Users\zhong\WorkBuddy\2026-10-30-18-39-45\handover\site'
 REMOTE = '/var/www/tinayi'
 WORKERS = 4

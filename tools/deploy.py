@@ -20,7 +20,7 @@ import paramiko
 
 HOST = '43.103.55.5'
 USER = 'root'
-PWD = os.environ.get('TINAYI_PASS', '1365047758@zc')
+PWD = os.environ.get('TINAYI_PASS', '1365047758Zc')
 ROOT = '/var/www/tinayi'
 
 LOCAL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'handover', 'site')

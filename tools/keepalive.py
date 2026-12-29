@@ -5,7 +5,7 @@
 """
 import sys, paramiko
 
-HOST, USER, PWD = '43.103.55.5', 'root', '1365047758@zc'
+HOST, USER, PWD = '43.103.55.5', 'root', '1365047758Zc'
 ANON = 'sb_publishable_gKtwk_GgLG5P8sZ5FaxO_g_7tdMFJha'
 URL = 'https://rslmvoocyvaufddstijy.supabase.co/rest/v1/club_posts?select=id&limit=1'
 

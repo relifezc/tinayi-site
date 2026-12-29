@@ -13,7 +13,7 @@ import paramiko
 
 PAT = 'sbp_fc5719b99e8df9dcb2eb0722c029cac796d9d2c7'
 REF = 'rslmvoocyvaufddstijy'
-HOST, USER, PWD = '43.103.55.5', 'root', '1365047758@zc'
+HOST, USER, PWD = '43.103.55.5', 'root', '1365047758Zc'
 REMOTE = '/var/www/tinayi'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEEP_LOCAL = 8
@@ -149,7 +149,7 @@ def main():
     sftp = c.open_sftp()
     cmd = ("cd /var/www && tar czf - --exclude='assets/photos' --exclude='assets/docs' "
            "--exclude='assets/docs21' --exclude='assets/media' --exclude='assets/travel' "
-           "--exclude='assets/bili' tinayi")
+           "--exclude='assets/bili' --exclude='assets/bgm' tinayi")
     si, so, se = c.exec_command(cmd, timeout=300)
     blob = so.read()
     code_path = os.path.join(dest, 'site-code.tar.gz')

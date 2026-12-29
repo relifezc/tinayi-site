@@ -8,7 +8,7 @@ import sys
 
 HOST = '43.103.55.5'
 USER = 'root'
-PWD = '1365047758@zc'
+PWD = '1365047758Zc'
 CONF = '/etc/nginx/sites-available/tinayi'
 
 OLD = """    # Supabase 反代：国内直连 supabase.co 被墙，统一走这里
