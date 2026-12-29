@@ -1,7 +1,7 @@
 """给 nginx 加自愈：失败自动重启 + 每 5 分钟巡检；顺便看下证书到期时间。"""
 import paramiko
 
-HOST, USER, PWD = '43.103.55.5', 'root', '1365047758Zc'
+HOST, USER, PWD = '43.103.55.5', 'root', '<TINAYI_PASS>'
 
 DROPIN_DIR = '/etc/systemd/system/nginx.service.d'
 DROPIN = DROPIN_DIR + '/restart.conf'

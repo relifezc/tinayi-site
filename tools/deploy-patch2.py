@@ -2,7 +2,7 @@
 """增量部署（本轮）：前端文件 + 两首新 BGM"""
 import os, posixpath, time, paramiko
 
-HOST, USER, PWD = '43.103.55.5', 'root', '1365047758Zc'
+HOST, USER, PWD = '43.103.55.5', 'root', '<TINAYI_PASS>'
 LOCAL = r'C:\Users\zhong\WorkBuddy\2026-10-30-18-39-45\handover\site'
 REMOTE = '/var/www/tinayi'
 

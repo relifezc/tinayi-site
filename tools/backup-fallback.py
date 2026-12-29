@@ -10,7 +10,7 @@ import paramiko
 
 ANON = 'sb_publishable_gKtwk_GgLG5P8sZ5FaxO_g_7tdMFJha'
 BASE = 'https://tinayi.com/sb/rest/v1'
-HOST, USER, PWD = '43.103.55.5', 'root', '1365047758Zc'
+HOST, USER, PWD = '43.103.55.5', 'root', '<TINAYI_PASS>'
 REMOTE = '/var/www/tinayi'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEEP_LOCAL = 8

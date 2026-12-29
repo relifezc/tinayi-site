@@ -13,7 +13,7 @@ import paramiko
 
 PAT = 'sbp_fc5719b99e8df9dcb2eb0722c029cac796d9d2c7'
 REF = 'rslmvoocyvaufddstijy'
-HOST, USER, PWD = '43.103.55.5', 'root', '1365047758Zc'
+HOST, USER, PWD = '43.103.55.5', 'root', '<TINAYI_PASS>'
 REMOTE = '/var/www/tinayi'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEEP_LOCAL = 8

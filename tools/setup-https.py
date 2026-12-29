@@ -1,6 +1,6 @@
 import paramiko, time
 
-host = '43.103.55.5'; user = 'root'; pwd = '1365047758Zc'
+host = '43.103.55.5'; user = 'root'; pwd = '<TINAYI_PASS>'
 c = paramiko.SSHClient()
 c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
 c.connect(host, username=user, password=pwd, timeout=30)

@@ -2,7 +2,7 @@
 """部署图片上传服务：/opt/club-upload/app.py + systemd + nginx 反代"""
 import paramiko, os, textwrap
 
-HOST, USER, PWD = '43.103.55.5', 'root', '1365047758Zc'
+HOST, USER, PWD = '43.103.55.5', 'root', '<TINAYI_PASS>'
 LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'upload-service', 'app.py')
 
 NGINX_SNIPPET = r'''
